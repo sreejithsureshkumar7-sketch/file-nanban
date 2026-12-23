@@ -1,0 +1,9 @@
+node_modules/
+data/
+.venv/
+.env
+*.db
+*.db-wal
+*.db-shm
+.DS_Store
+public/lang/

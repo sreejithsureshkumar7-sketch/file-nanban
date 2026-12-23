@@ -1,0 +1,29 @@
+{
+  "name": "file-nanban-codeqor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "File Nanban by CodeQor - PPT editor, PDF editor, document editor, image/document/PDF converters, image editor, compressor and document scanner in one full-stack app. Files are processed in the browser; the server stores only accounts, saved projects and history.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/api.test.js test/postgres.test.js test/generation.test.js test/browser-logic.test.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@tesseract.js-data/eng": "^1.0.0",
+    "@tesseract.js-data/tam": "^1.0.0",
+    "jszip": "^3.10.1",
+    "mammoth": "^1.8.0",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "3.11.174",
+    "pg": "^8.13.0",
+    "pptxgenjs": "^3.12.0",
+    "tesseract.js": "^5.1.1",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "pg-mem": "^3.0.14"
+  }
+}

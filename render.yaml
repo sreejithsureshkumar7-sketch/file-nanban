@@ -1,0 +1,28 @@
+# File Nanban by CodeQor — Render Blueprint.
+# NOT deployed. Owner Sreejith approval required; he deploys himself.
+# Docker runtime is used so PyMuPDF is present for proper PDF text removal.
+# Database lives in Neon Postgres (DATABASE_URL), NOT on Render filesystem,
+# so accounts/projects/history survive free sleep/restart/redeploy.
+# Use a NEW Neon project for File Nanban — do not reuse other apps' DB.
+# Secrets are entered only in the Render dashboard — never chat/GitHub.
+services:
+  - type: web
+    name: file-nanban-codeqor
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: SESSION_DAYS
+        value: "30"
+      # Set these yourself in the Render dashboard — never in chat or GitHub.
+      - key: DATABASE_URL
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false

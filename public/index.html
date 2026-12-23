@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>File Nanban by CodeQor — PPT, PDF, Document, Image Tools</title>
+<meta name="description" content="File Nanban by CodeQor: PPT editor, PDF editor, document editor, all converters, image editor, compressor and document scanner in one app. Files are processed on your device, never uploaded.">
+<meta name="theme-color" content="#175CD3">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#/home" aria-label="File Nanban">
+    <span class="brand-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9.5 15.5 2 2 3.5-4"/></svg>
+    </span>
+    <span class="brand-text">File Nanban<small>by CodeQor</small></span>
+  </a>
+  <nav class="topnav" aria-label="Main">
+    <a href="#/home" data-nav="home" data-en="Home" data-ta="முகப்பு">Home</a>
+    <a href="#/convert" data-nav="convert" data-en="Converters" data-ta="மாற்றிகள்">Converters</a>
+    <a href="#/projects" data-nav="projects" data-en="Projects" data-ta="திட்டங்கள்">Projects</a>
+    <a href="#/history" data-nav="history" data-en="History" data-ta="வரலாறு">History</a>
+  </nav>
+  <div class="top-actions">
+    <button id="langBtn" class="lang-btn" type="button" aria-label="Switch language">தமிழ்</button>
+    <button id="themeBtn" class="icon-btn" type="button" aria-label="Dark / light mode"></button>
+    <a id="authBtn" class="btn btn-primary btn-small" href="#/login">Log in</a>
+  </div>
+</header>
+<div id="offlineBar" class="offline-bar" hidden>You are offline — the app shell and tools already loaded will open, but account data will not load.</div>
+<main id="app" class="app" tabindex="-1">
+  <div class="loading"><div class="spinner" aria-hidden="true"></div><p>File Nanban is loading… please wait a moment the first time (the free server may be waking up).</p></div>
+</main>
+<footer class="footer">
+  <p><strong>File Nanban by CodeQor</strong> — <span data-en="every file job in one place. Files stay on your device." data-ta="அனைத்துக் கோப்பு வேலைகளும் ஒரே இடத்தில். கோப்புகள் உங்கள் சாதனத்திலேயே இருக்கும்.">every file job in one place. Files stay on your device.</span></p>
+  <p class="footer-links">
+    <a href="#/about" data-en="About & limits" data-ta="பற்றி & வரம்புகள்">About &amp; limits</a> ·
+    <a href="#/privacy" data-en="Privacy" data-ta="தனியுரிமை">Privacy</a> ·
+    <a href="#/terms" data-en="Terms" data-ta="விதிமுறைகள்">Terms</a>
+  </p>
+</footer>
+<nav class="bottomnav" aria-label="Mobile">
+  <a href="#/home" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg><span data-en="Home" data-ta="முகப்பு">Home</span></a>
+  <a href="#/convert" data-nav="convert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4"/><path d="M3 8h13"/><path d="m17 12 4 4-4 4"/><path d="M21 16H8"/></svg><span data-en="Convert" data-ta="மாற்று">Convert</span></a>
+  <a href="#/projects" data-nav="projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span data-en="Projects" data-ta="திட்டங்கள்">Projects</span></a>
+  <a href="#/history" data-nav="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 8v4l3 2"/></svg><span data-en="History" data-ta="வரலாறு">History</span></a>
+  <a href="#/more" data-nav="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span data-en="More" data-ta="மேலும்">More</span></a>
+</nav>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="/lib-fn.js" defer></script>
+<script src="/tools-editors.js" defer></script>
+<script src="/tools-convert.js" defer></script>
+<script src="/tools-hub.js" defer></script>
+<script src="/app.js" defer></script>
+</body>
+</html>
