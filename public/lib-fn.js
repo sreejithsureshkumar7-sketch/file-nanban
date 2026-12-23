@@ -301,7 +301,7 @@ window.FN = (() => {
     y -= 34;
     for (const line of wrapLines(pdfSafe(text), 92)) {
       if (y < M + 14) newPage();
-      if (line) page.drawText(line, { x: M, y, size: 11.5, font, color: rgb(0.12, 0.12, 0.16) });
+      if (line) page.drawText(line, { x: M, y, size: 11.5, font, color: rgb(0.06, 0.09, 0.16) });
       y -= 17;
     }
     const bytes = await pdf.save();

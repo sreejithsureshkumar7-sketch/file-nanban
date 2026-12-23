@@ -326,14 +326,14 @@ window.FNTools = window.FNTools || {};
           if (watermark) {
             copied.drawText(FN.pdfSafe(watermark), {
               x: width / 2 - watermark.length * 14, y: height / 2, size: 48,
-              font, color: rgb(0.42, 0.16, 0.85), opacity: 0.22, rotate: degrees(35),
+              font, color: rgb(0.28, 0.33, 0.40), opacity: 0.22, rotate: degrees(35),
             });
           }
           if (numbers) {
             const label = `${n}`;
             copied.drawText(label, {
               x: numbers === 'bottom' ? width / 2 - 6 : width - 42, y: 24,
-              size: 11, font, color: rgb(0.25, 0.25, 0.3),
+              size: 11, font, color: rgb(0.28, 0.33, 0.40),
             });
           }
         }
@@ -668,7 +668,7 @@ window.FNTools = window.FNTools || {};
             <option value="5">${t('Large', 'பெரியது')}</option>
             <option value="7">${t('Extra large', 'மிகப் பெரியது')}</option>
           </select>
-          <input type="color" id="fontColor" value="#1c1930" aria-label="${t('Text colour', 'உரை நிறம்')}">
+          <input type="color" id="fontColor" value="#101828" aria-label="${t('Text colour', 'உரை நிறம்')}">
         </div>
         <div class="editor-area" id="docArea" contenteditable="true" role="textbox" aria-multiline="true">${initialHtml}</div>
         <p class="muted small"><span id="wordCount"></span> · <span id="autosaveNote"></span></p>

@@ -70,7 +70,7 @@ window.FNTools = window.FNTools || {};
     const head = rows[0] || [];
     const body = rows.slice(1);
     return `<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>${esc(title)}</title>` +
-      `<style>body{font-family:system-ui,sans-serif;margin:32px}table{border-collapse:collapse}th,td{border:1px solid #cbd5e1;padding:8px 12px;text-align:left}th{background:#f1f5f9}</style></head>` +
+      `<style>body{font-family:system-ui,sans-serif;margin:32px}table{border-collapse:collapse}th,td{border:1px solid #D0D5DD;padding:8px 12px;text-align:left}th{background:#F2F4F7}</style></head>` +
       `<body><h1>${esc(title)}</h1><table><thead><tr>${head.map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead>` +
       `<tbody>${body.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></body></html>`;
   }
@@ -95,11 +95,11 @@ window.FNTools = window.FNTools || {};
           const canvas = FN.makeCanvas(1600, 900);
           const ctx = canvas.getContext('2d');
           ctx.fillStyle = '#1849A9'; ctx.fillRect(0, 0, 1600, 900);
-          ctx.fillStyle = '#f59e0b'; ctx.fillRect(0, 856, 1600, 44);
+          ctx.fillStyle = '#FDB022'; ctx.fillRect(0, 856, 1600, 44);
           ctx.fillStyle = '#ffffff'; ctx.font = 'bold 56px system-ui, "Noto Sans Tamil", sans-serif';
           FN.wrapLines(s.title || '', 34).slice(0, 2).forEach((line, li) => ctx.fillText(line, 90, 130 + li * 68));
           ctx.font = '38px system-ui, "Noto Sans Tamil", sans-serif';
-          ctx.fillStyle = '#ede9fe';
+          ctx.fillStyle = '#D1E9FF';
           let y = 300;
           for (const b of s.bullets.slice(0, 7)) {
             for (const line of FN.wrapLines(`• ${b}`, 52).slice(0, 2)) { ctx.fillText(line, 110, y); y += 52; }
@@ -187,7 +187,7 @@ window.FNTools = window.FNTools || {};
           ctx.fillStyle = '#1849A9'; ctx.fillRect(0, 0, 1600, 900);
           ctx.fillStyle = '#ffffff'; ctx.font = 'bold 56px system-ui, "Noto Sans Tamil", sans-serif';
           FN.wrapLines(s.title || '', 34).slice(0, 2).forEach((line, li) => ctx.fillText(line, 90, 130 + li * 68));
-          ctx.font = '38px system-ui, "Noto Sans Tamil", sans-serif'; ctx.fillStyle = '#ede9fe';
+          ctx.font = '38px system-ui, "Noto Sans Tamil", sans-serif'; ctx.fillStyle = '#D1E9FF';
           let y = 300;
           for (const b of s.bullets.slice(0, 7)) {
             for (const line of FN.wrapLines(`• ${b}`, 52).slice(0, 2)) { ctx.fillText(line, 110, y); y += 52; }

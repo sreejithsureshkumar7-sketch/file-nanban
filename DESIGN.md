@@ -63,7 +63,7 @@ icon chip tint, never as rainbow cards or gradients.
 
 | Token | Light | Dark | Why |
 |---|---|---|---|
-| Primary | `#175CD3` | `#1570EF` button / `#84ADFF` links | Trustworthy product blue; primary actions only |
+| Primary | `#175CD3` (hover `#1849A9`) | `#1570EF` button (hover `#175CD3`) / `#84ADFF` links | Trustworthy product blue; primary actions only |
 | Text | `#101828` | `#F2F4F7` | Near-black/near-white, not pure |
 | Muted text | `#475467` | `#98A2B3` | Secondary labels, still AA |
 | Background | `#F9FAFB` | `#0C111D` | Quiet neutral so documents stand out |
@@ -154,3 +154,46 @@ is small or zero.
 11. Document Scanner — camera (rear preferred) + photo fallback,
     multi-page tray, colour/grey/black-and-white cleanup, rotate/crop,
     reorder/delete, PDF/images export.
+
+## 7. Developer-made audit (2026-12-23, second pass)
+
+Re-audited against real file-tool products (iLovePDF/Smallpdf utility
+pattern) after the owner set the standard: developer-made, not AI-made.
+The first build was already close — verified clean: no gradients, glow,
+glassmorphism, emoji icons, buzzword hero or fake stats anywhere in
+`public/`; one SVG line-icon set (1.8 stroke); file-type colours only as
+small icon-chip tints; flat surfaces with 1px borders and one soft
+shadow token. Remaining AI-look / consistency items found and fixed:
+
+1. **Old purple palette leftovers** (from before the blue system):
+   image-text selection box `rgba(109,40,217,.15)`, PDF watermark in
+   violet, document-editor default text colour and Document-to-Image
+   body/page-number colours in purple-black/lavender-grey, slide-picture
+   renders in lavender text, and a lavender PWA splash background.
+   All now use the blue/neutral tokens (`#101828`, `#667085`, `#D1E9FF`,
+   slate-grey watermark, `#F9FAFB` splash).
+2. **Dark-mode AA breaks**: links/bottom-nav used the button blue on
+   dark surfaces (3.77:1) and primary-button hover used the light link
+   blue behind white text (2.23:1). Split into `--link` (dark `#84ADFF`,
+   7.71:1 on surface) and `--primary-hover` (dark `#175CD3`, white text
+   5.99:1). Focus rings now use `--link` in both themes.
+3. **Second CTA colour**: an unused green `.btn-accent` (white on dark
+   green was 1.91:1) removed — one primary action colour only; green
+   stays semantic (success/privacy shield). Dead `.kbd-note`/`.error-box`
+   CSS removed with it.
+4. **Radius/spacing/type drift** vs the stated system: 9/10/14px radii,
+   pill filter chips, 13/14/18px spacing and ~10 near-duplicate font
+   sizes normalised to the documented scale — 8px controls / 12px cards
+   (pills only for badges + progress bar), 4/8px spacing steps, type
+   .75/.875/1/1.25rem with display clamps for titles. Duplicate
+   patch-on-patch rules (`.hero`, tool-card icon/hover) consolidated.
+5. **Touch target**: PDF/image thumbnail action buttons were 40px;
+   now 44px minimum like every other control.
+6. **Warning colour** was three different ambers (offline bar, `.warn`
+   border, `--warn` token); now one `--warn-bg`/`--warn-text` pair
+   (AA both themes: 5.20:1 light, 10.62:1 dark).
+
+Guarded by `test/design.test.js` (no gradients/glow/emoji, no purple
+leftovers, radius scale, 44px targets, dark tokens, 11 tool cards).
+Slide themes remain user content choices, not UI palette. No tool,
+feature, privacy behaviour or backend changed in this pass.

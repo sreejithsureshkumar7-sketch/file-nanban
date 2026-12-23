@@ -135,14 +135,14 @@ window.FNTools = window.FNTools || {};
       ctx.fillStyle = '#1849A9';
       ctx.font = 'bold 44px Georgia, "Noto Sans Tamil", serif';
       if (start === 0 && title) ctx.fillText(title.slice(0, 42), M, M + 10);
-      ctx.fillStyle = '#1c1930';
+      ctx.fillStyle = '#101828';
       ctx.font = '30px Georgia, "Noto Sans Tamil", serif';
       let y = start === 0 && title ? M + 96 : M + 30;
       for (const line of lines.slice(start, start + perPage)) {
         if (line) ctx.fillText(line, M, y);
         y += 46;
       }
-      ctx.fillStyle = '#8a84ad'; ctx.font = '24px sans-serif';
+      ctx.fillStyle = '#667085'; ctx.font = '24px sans-serif';
       ctx.fillText(`${pages.length + 1}`, W / 2, H - 50);
       pages.push(canvas);
       if (!lines.length) break;
