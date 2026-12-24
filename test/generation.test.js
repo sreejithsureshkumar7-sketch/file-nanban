@@ -102,11 +102,18 @@ print(json.dumps([rects[0].x0, rects[0].y0, rects[0].x1, rects[0].y1]))
   fs.writeFileSync(tmpIn, sample);
   const rect = JSON.parse(execFileSync(pythonBin(), ['-c', findScript, tmpIn]).toString());
 
-  // 3. Call the real endpoint.
+  // 3. Call the real endpoint (login + consent required).
+  const reg = await fetch(`${base}/api/auth/register`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name: 'Edit Tester', email: 'edit@test.example', password: 'edit-pass-123' }),
+  });
+  assert.equal(reg.status, 201);
+  const cookie = reg.headers.get('set-cookie').split(';')[0];
   const res = await fetch(`${base}/api/tools/pdf-text-edit`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', Cookie: cookie },
     body: JSON.stringify({
+      consent: true,
       pdf: sample.toString('base64'),
       edits: [{ page: 0, rect, newText: 'NewName', fontSize: 16, color: [0, 0, 0], fontName: 'Helvetica' }],
     }),
@@ -131,11 +138,28 @@ print(doc[0].get_text())
   fs.unlinkSync(tmpIn); fs.unlinkSync(tmpOut);
 });
 
-test('pdf text edit endpoint validates input', async () => {
-  const res = await fetch(`${base}/api/tools/pdf-text-edit`, {
+test('pdf text edit endpoint requires login + consent, validates input', async () => {
+  const guest = await fetch(`${base}/api/tools/pdf-text-edit`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ pdf: '', edits: [] }),
+    body: JSON.stringify({ consent: true, pdf: '', edits: [] }),
   });
-  assert.ok([400, 503].includes(res.status));
+  assert.equal(guest.status, 401, 'guest cannot use server PDF processing');
+  const reg = await fetch(`${base}/api/auth/register`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name: 'Consent Tester', email: 'consent@test.example', password: 'consent-pass-123' }),
+  });
+  const cookie = reg.headers.get('set-cookie').split(';')[0];
+  const noConsent = await fetch(`${base}/api/tools/pdf-text-edit`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Cookie: cookie },
+    body: JSON.stringify({ pdf: 'AAAA', edits: [{ page: 0, rect: [0, 0, 10, 10], newText: 'x' }] }),
+  });
+  assert.ok([400, 503].includes(noConsent.status), 'no consent is rejected');
+  const badEdit = await fetch(`${base}/api/tools/pdf-text-edit`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Cookie: cookie },
+    body: JSON.stringify({ consent: true, pdf: 'AAAA', edits: [{ page: -1, rect: [0, 0], newText: 'x' }] }),
+  });
+  assert.ok([400, 503].includes(badEdit.status), 'invalid edit bounds are rejected');
 });

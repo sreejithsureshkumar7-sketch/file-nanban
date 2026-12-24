@@ -92,3 +92,21 @@ English+Tamil worker also loads and reads. PASS.
 - Very large files (100+ page PDF, 50 MB photo) on a low-end phone —
   tools cap scan images at 2200px and warn via progress, but real-device
   memory behaviour is unproven.
+
+## Update 2026-12-24 — live + full-stack prompt audit
+- LIVE at https://file-nanban-codeqor.onrender.com (Neon Postgres,
+  health verified). Phone screenshot showed giant blue icons: root cause
+  was stale cached CSS mixed with new HTML. Fixed at the root — sized
+  inline SVGs, critical sidebar CSS, network-first service worker,
+  versioned assets, no-cache HTML/CSS/JS. Cache is now v5.
+- Backend refactored to routes/services/models/middleware/utils with a
+  thin server.js; validation, status codes (400/401/403/404/405/409/
+  413/429/503), security headers + CSP, separate rate-limit buckets,
+  login+consent required for server PDF processing, DB indexes added
+  (additive schema only, safe on the live database).
+- Tests now 37/37 (`npm test`): + security headers, 404/405/traversal,
+  validation, stored-XSS data handling, auth rate limit 429, PDF-edit
+  guest 401 / no-consent rejection. Proper-edit acceptance still passes
+  (old text removed, new text present).
+- Still honestly pending: Sreejith's phone verdict on the design,
+  camera scanner + OCR on a real photo, first ADMIN_EMAIL register.

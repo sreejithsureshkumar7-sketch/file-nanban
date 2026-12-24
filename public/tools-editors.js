@@ -362,6 +362,9 @@ window.FNTools = window.FNTools || {};
             'இந்த ஒரு கருவி மட்டும் PDF ஐ சேவையகத்திற்கு அனுப்பும். நினைவகத்தில் செயலாக்கப்பட்டு உடனே நீக்கப்படும் — சேமிக்கப்படாது. மற்ற கருவிகள் உங்கள் சாதனத்திலேயே வேலை செய்யும்.')}
           <label class="check-label"><input type="checkbox" id="consentCheck">
             ${t('I understand and agree', 'புரிந்தது, ஒப்புக்கொள்கிறேன்')}</label>
+          ${FN.state.user ? '' : `<p>${t('Please log in first — this one tool needs an account so server processing cannot be misused. All other tools work without login.',
+            'முதலில் உள்நுழையவும் — இந்த ஒரு கருவிக்கு மட்டும் கணக்கு தேவை. மற்ற கருவிகள் உள்நுழைவு இல்லாமல் வேலை செய்யும்.')}
+            <a class="btn btn-small" href="#/login">${t('Log in', 'உள்நுழை')}</a></p>`}
         </div>
         <p id="editStatus" class="muted"></p>
         <div class="btn-row">
@@ -519,6 +522,12 @@ window.FNTools = window.FNTools || {};
     }
     async function applyPendingEdits(e) {
       if (!pendingEdits.length) { toast(t('Add at least one edit first.', 'முதலில் ஒரு திருத்தத்தையாவது சேர்க்கவும்.')); return; }
+      if (!FN.state.user) {
+        toast(t('Please log in first to use proper PDF text editing.',
+          'முறையான PDF உரைத் திருத்தத்திற்கு முதலில் உள்நுழையவும்.'));
+        location.hash = '#/login';
+        return;
+      }
       if (!$('#consentCheck').checked) {
         toast(t('Please tick the consent box above first.', 'மேலே உள்ள ஒப்புதல் பெட்டியைத் தேர்ந்தெடுக்கவும்.'));
         $('#consentBox').scrollIntoView({ behavior: 'smooth' });
@@ -534,6 +543,7 @@ window.FNTools = window.FNTools || {};
         const res = await fetch('/api/tools/pdf-text-edit', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
+            consent: true,
             pdf: btoa(binary),
             edits: pendingEdits.map(({ oldText, ...rest }) => rest),
           }),

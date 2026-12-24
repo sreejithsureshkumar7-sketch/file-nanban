@@ -1,7 +1,8 @@
 # Deploy File Nanban by CodeQor (Neon + Render, free route)
 
-Not deployed yet. Owner approval required; Sreejith deploys himself,
-same route as OfferCheck / SevaiReady / Uyir Nanban / Padippu Nanban.
+LIVE since 2026-12-24: https://file-nanban-codeqor.onrender.com
+(health verified, `db:"postgres"`). Pushes to `main` auto-deploy on
+Render. The steps below are the original setup record + redeploy guide.
 One difference: **Docker runtime** (the included `Dockerfile`) so PyMuPDF
 is present for proper PDF text removal. On a plain Node runtime that one
 tool reports "not available" honestly; everything else still works.
@@ -31,5 +32,8 @@ tool reports "not available" honestly; everything else still works.
 - Uploaded files are processed in the browser. Proper PDF text edit is
   the only server file processing: in memory, deleted immediately,
   20 MB limit, consent checkbox in the UI.
-- OCR language data (English+Tamil, ~3.2 MB) ships in `public/lang/` and
-  lazy-loads only when OCR is first used.
+- OCR language data (English+Tamil) comes from npm packages
+  (`@tesseract.js-data/eng`, `@tesseract.js-data/tam`), served at
+  `/lang/*.traineddata.gz`, lazy-loaded only when OCR is first used.
+- Proper PDF text edit requires login + consent checkbox; the PDF is
+  processed in memory and never stored (20 MB limit, rate-limited).

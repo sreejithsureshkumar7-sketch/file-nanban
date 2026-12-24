@@ -4,7 +4,7 @@
 // mixed with stale cached files (that once showed giant unstyled icons).
 // Cache is only the offline fallback. Vendor libraries + OCR data are
 // cache-first (large, versioned by package). API data is NEVER cached.
-const CACHE = 'file-nanban-v4';
+const CACHE = 'file-nanban-v5';
 const SHELL = ['/', '/index.html', '/app.js', '/lib-fn.js', '/tools-editors.js',
   '/tools-convert.js', '/tools-hub.js', '/styles.css', '/manifest.webmanifest', '/icon.svg'];
 

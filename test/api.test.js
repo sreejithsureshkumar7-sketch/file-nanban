@@ -166,3 +166,73 @@ test('pdf text edit status endpoint answers', async () => {
   assert.equal(s.status, 200);
   assert.equal(typeof s.json.available, 'boolean');
 });
+
+test('security headers present on app and API', async () => {
+  for (const p of ['/', '/api/health']) {
+    const res = await fetch(base + p);
+    assert.equal(res.headers.get('x-content-type-options'), 'nosniff', p);
+    assert.equal(res.headers.get('x-frame-options'), 'SAMEORIGIN', p);
+    assert.match(res.headers.get('content-security-policy') || '', /default-src 'self'/, p);
+    assert.match(res.headers.get('content-security-policy') || '', /frame-ancestors 'self'/, p);
+    assert.match(res.headers.get('permissions-policy') || '', /camera=\(self\)/, p);
+    assert.equal(res.headers.get('referrer-policy'), 'same-origin', p);
+  }
+  const home = await fetch(base + '/');
+  assert.equal(home.headers.get('cache-control'), 'no-cache');
+});
+
+test('unknown API route 404, known path wrong method 405, traversal blocked', async () => {
+  assert.equal((await req('GET', '/api/nope')).status, 404);
+  assert.equal((await req('DELETE', '/api/health')).status, 405);
+  assert.equal((await req('GET', '/api/projects/abc/extra')).status, 404);
+  const trav = await fetch(`${base}/%2e%2e%2fserver.js`);
+  assert.ok([403, 404].includes(trav.status), `traversal blocked, got ${trav.status}`);
+  const travText = await trav.text();
+  assert.ok(!travText.includes('createServer'), 'server source must not leak');
+});
+
+test('validation: login, project title/size, history fields', async () => {
+  const badLogin = await req('POST', '/api/auth/login', { body: { email: 'nope', password: '' } });
+  assert.equal(badLogin.status, 400);
+  const reg = await req('POST', '/api/auth/register', {
+    body: { name: 'Validator', email: 'validator@test.example', password: randPw() },
+  });
+  assert.equal(reg.status, 201);
+  const cookie = reg.cookie;
+  const noTitle = await req('POST', '/api/projects', {
+    cookie, body: { kind: 'document', title: '  ', data: 'x' },
+  });
+  assert.equal(noTitle.status, 400);
+  const longTitle = await req('POST', '/api/projects', {
+    cookie, body: { kind: 'document', title: 'x'.repeat(201), data: 'x' },
+  });
+  assert.equal(longTitle.status, 400);
+  const tooBig = await req('POST', '/api/projects', {
+    cookie, body: { kind: 'document', title: 'Big', data: 'x'.repeat(2 * 1024 * 1024 + 1) },
+  });
+  assert.equal(tooBig.status, 413);
+  const badHistory = await req('POST', '/api/history', { cookie, body: { tool: '', action: '' } });
+  assert.equal(badHistory.status, 400);
+  // Stored-XSS payload is data, not markup: API returns it verbatim and
+  // the frontend escapes it (esc() in app.js) before innerHTML.
+  const xss = await req('POST', '/api/projects', {
+    cookie,
+    body: { kind: 'note', title: '<script>alert(1)</script>', data: '<img src=x onerror=alert(1)>' },
+  });
+  assert.equal(xss.status, 201);
+  assert.equal(xss.json.project.title, '<script>alert(1)</script>');
+  const list = await req('GET', '/api/projects', { cookie });
+  assert.equal(list.json.projects[0].title, '<script>alert(1)</script>');
+});
+
+test('auth rate limit returns 429 after repeated tries', async () => {
+  let saw429 = false;
+  for (let i = 0; i < 45; i++) {
+    const res = await req('POST', '/api/auth/login', {
+      body: { email: 'nobody@test.example', password: 'wrong-password' },
+    });
+    if (res.status === 429) { saw429 = true; break; }
+    assert.equal(res.status, 401);
+  }
+  assert.ok(saw429, 'rate limiter must eventually return 429');
+});

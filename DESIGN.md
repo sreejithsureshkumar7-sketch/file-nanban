@@ -134,4 +134,4 @@ list; all 11 routes; `--tap:44px` and 44px control heights;
 file-type label tokens present and limited to labels/dots; no fixed
 width >328px in CSS; manifest theme matches accent. Slide themes
 and export-canvas colours are user content, excluded from palette
-scans. Service-worker cache is versioned (v3) so phones update.
+scans. Service-worker cache is versioned (v5, network-first shell) so phones update.
