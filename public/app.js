@@ -493,7 +493,7 @@
   window.addEventListener('hashchange', render);
 
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('/sw.js').catch(() => {});
+    navigator.serviceWorker.register('sw.js').catch(() => {});
   }
   loadUser().then(render);
 })();

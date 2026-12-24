@@ -5,8 +5,8 @@
 // Cache is only the offline fallback. Vendor libraries + OCR data are
 // cache-first (large, versioned by package). API data is NEVER cached.
 const CACHE = 'file-nanban-v5';
-const SHELL = ['/', '/index.html', '/app.js', '/lib-fn.js', '/tools-editors.js',
-  '/tools-convert.js', '/tools-hub.js', '/styles.css', '/manifest.webmanifest', '/icon.svg'];
+const SHELL = ['./', 'index.html', 'app.js', 'lib-fn.js', 'tools-editors.js',
+  'tools-convert.js', 'tools-hub.js', 'styles.css', 'manifest.webmanifest', 'icon.svg'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -40,7 +40,7 @@ self.addEventListener('fetch', (event) => {
           return res;
         })
         .catch(() => caches.match(request, { ignoreSearch: true })
-          .then((cached) => cached || caches.match('/index.html')))
+          .then((cached) => cached || caches.match('index.html')))
     );
     return;
   }

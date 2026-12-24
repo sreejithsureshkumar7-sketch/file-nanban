@@ -42,13 +42,13 @@ window.FN = (() => {
   /* ---------- lazy library loading (served locally, no CDN) ---------- */
   const libPromises = {};
   const LIBS = {
-    pdflib: ['/vendor/pdf-lib.min.js'],
-    pdfjs: ['/vendor/pdf.min.js'],
-    pptx: ['/vendor/pptxgen.bundle.js'],
-    jszip: ['/vendor/jszip.min.js'],
-    mammoth: ['/vendor/mammoth.browser.min.js'],
-    xlsx: ['/vendor/xlsx.full.min.js'],
-    tesseract: ['/vendor/tesseract.min.js'],
+    pdflib: ['vendor/pdf-lib.min.js'],
+    pdfjs: ['vendor/pdf.min.js'],
+    pptx: ['vendor/pptxgen.bundle.js'],
+    jszip: ['vendor/jszip.min.js'],
+    mammoth: ['vendor/mammoth.browser.min.js'],
+    xlsx: ['vendor/xlsx.full.min.js'],
+    tesseract: ['vendor/tesseract.min.js'],
   };
   function loadScript(src) {
     return new Promise((resolve, reject) => {
@@ -63,7 +63,7 @@ window.FN = (() => {
       libPromises[name] = (async () => {
         for (const src of LIBS[name]) await loadScript(src);
         if (name === 'pdfjs' && window.pdfjsLib && /^https?:$/.test(location.protocol)) {
-          window.pdfjsLib.GlobalWorkerOptions.workerSrc = '/vendor/pdf.worker.min.js';
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'vendor/pdf.worker.min.js';
         }
       })();
     }
@@ -412,8 +412,8 @@ window.FN = (() => {
       : await fileOrBuffer.arrayBuffer();
     const params = { data: new Uint8Array(data) };
     if (/^https?:$/.test(location.protocol)) {
-      params.standardFontDataUrl = '/vendor/standard_fonts/';
-      params.cMapUrl = '/vendor/cmaps/';
+      params.standardFontDataUrl = 'vendor/standard_fonts/';
+      params.cMapUrl = 'vendor/cmaps/';
       params.cMapPacked = true;
     }
     return window.pdfjsLib.getDocument(params).promise;
@@ -449,9 +449,9 @@ window.FN = (() => {
     if (!ocrWorker || ocrLangs !== langs) {
       if (ocrWorker) { try { await ocrWorker.terminate(); } catch { /* ignore */ } }
       ocrWorker = await window.Tesseract.createWorker(langs, 1, {
-        workerPath: '/vendor/tesseract-worker.min.js',
-        corePath: '/vendor/tesseract-core',
-        langPath: '/lang',
+        workerPath: 'vendor/tesseract-worker.min.js',
+        corePath: 'vendor/tesseract-core',
+        langPath: 'lang',
         gzip: true,
         logger: (m) => {
           if (onProgress && m.status === 'recognizing text') onProgress(Math.round(m.progress * 100));

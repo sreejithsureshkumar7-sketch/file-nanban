@@ -3,20 +3,20 @@
   "short_name": "File Nanban",
   "description": "PPT editor, PDF editor, document editor, all converters, image editor, compressor and document scanner. Files stay on your device.",
   "lang": "en",
-  "start_url": "/#/home",
-  "scope": "/",
+  "start_url": "./#/home",
+  "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#FAFAF9",
   "theme_color": "#B3261E",
   "categories": ["productivity", "utilities", "education"],
   "icons": [
-    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
-    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "Converters", "short_name": "Convert", "url": "/#/convert", "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }] },
-    { "name": "Document Scanner", "short_name": "Scanner", "url": "/#/scanner", "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }] },
-    { "name": "Compressor", "short_name": "Compress", "url": "/#/compress", "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }] }
+    { "name": "Converters", "short_name": "Convert", "url": "./#/convert", "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }] },
+    { "name": "Document Scanner", "short_name": "Scanner", "url": "./#/scanner", "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }] },
+    { "name": "Compressor", "short_name": "Compress", "url": "./#/compress", "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }] }
   ]
 }
