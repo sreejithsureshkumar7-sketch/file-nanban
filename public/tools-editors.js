@@ -62,7 +62,7 @@ window.FNTools = window.FNTools || {};
           <label class="field"><span>${t('Presentation title', 'விளக்கக்காட்சித் தலைப்பு')}</span>
             <input class="input" id="deckTitle" value="${esc(deckTitle)}"></label>
           <div class="field"><span>${t('Theme colour', 'தீம் நிறம்')}</span>
-            <div class="btn-row" id="themeRow" style="margin:0"></div></div>
+            <div class="btn-row no-margin" id="themeRow"></div></div>
         </div>
         <div class="btn-row">
           <button class="btn btn-primary" id="exportPptx">${icon('download', 20)} ${t('Download .pptx', '.pptx பதிவிறக்கம்')}</button>
@@ -280,9 +280,9 @@ window.FNTools = window.FNTools || {};
             ${t('Page', 'பக்கம்')} ${i + 1}</label>
             <span class="muted small">(${esc(sources[p.src].name)} p.${p.index + 1}${p.rotation ? `, ${p.rotation}°` : ''})</span></div>
           <div class="thumb-actions">
-            <button data-act="left" title="${t('Move left', 'இடது நகர்த்து')}">&larr;</button>
-            <button data-act="right" title="${t('Move right', 'வலது நகர்த்து')}">&rarr;</button>
-            <button data-act="rotate" title="${t('Rotate', 'சுழற்று')}">&#8635;</button>
+            <button data-act="left" title="${t('Move left', 'இடது நகர்த்து')}" aria-label="${t('Move left', 'இடது நகர்த்து')}">&larr;</button>
+            <button data-act="right" title="${t('Move right', 'வலது நகர்த்து')}" aria-label="${t('Move right', 'வலது நகர்த்து')}">&rarr;</button>
+            <button data-act="rotate" title="${t('Rotate', 'சுழற்று')}" aria-label="${t('Rotate', 'சுழற்று')}">&#8635;</button>
             <button data-act="delete" title="${t('Delete page', 'பக்கத்தை நீக்கு')}">${t('Delete', 'நீக்கு')}</button>
           </div>
         </div>`).join('');
@@ -360,13 +360,13 @@ window.FNTools = window.FNTools || {};
         <div class="notice warn" id="consentBox">
           ${t('This one tool sends the PDF to the server for proper text removal. It is processed in memory and deleted immediately — never stored. All other tools stay fully on your device.',
             'இந்த ஒரு கருவி மட்டும் PDF ஐ சேவையகத்திற்கு அனுப்பும். நினைவகத்தில் செயலாக்கப்பட்டு உடனே நீக்கப்படும் — சேமிக்கப்படாது. மற்ற கருவிகள் உங்கள் சாதனத்திலேயே வேலை செய்யும்.')}
-          <label style="display:block;margin-top:8px"><input type="checkbox" id="consentCheck">
+          <label class="check-label"><input type="checkbox" id="consentCheck">
             ${t('I understand and agree', 'புரிந்தது, ஒப்புக்கொள்கிறேன்')}</label>
         </div>
         <p id="editStatus" class="muted"></p>
         <div class="btn-row">
           <button class="btn btn-small" id="prevPage">&larr; ${t('Previous page', 'முந்தைய பக்கம்')}</button>
-          <span id="pageLabel" style="align-self:center;font-weight:600"></span>
+          <span id="pageLabel" class="page-label"></span>
           <button class="btn btn-small" id="nextPage">${t('Next page', 'அடுத்த பக்கம்')} &rarr;</button>
         </div>
         <p class="muted small">${t('Tap any text on the page to select it, or drag a box around text / empty space to replace or add text there.',
@@ -382,7 +382,7 @@ window.FNTools = window.FNTools || {};
             <label class="field"><span>${t('Text colour', 'உரை நிறம்')}</span>
               <input class="input" id="editColor" type="color" value="#000000"></label>
             <label class="field"><span>${t('Style', 'பாணி')}</span>
-              <span style="display:flex;gap:14px;padding-top:12px">
+              <span class="check-row">
                 <label><input type="checkbox" id="editBold"> <strong>B</strong></label>
                 <label><input type="checkbox" id="editItalic"> <em>I</em></label>
               </span></label>
@@ -395,7 +395,7 @@ window.FNTools = window.FNTools || {};
         </div>`;
       fetch('/api/tools/pdf-text-edit/status').then((r) => r.json()).then((d) => {
         if (!d.available) {
-          $('#editStatus').innerHTML = `<span style="color:var(--danger);font-weight:600">${t(
+          $('#editStatus').innerHTML = `<span class="error-text">${t(
             'Proper PDF text editing is not available on this server right now. Your file will not be changed or covered with a box. Please try later or ask the admin to enable it.',
             'இந்தச் சேவையகத்தில் இப்போது முறையான PDF உரைத் திருத்தம் இல்லை. உங்கள் கோப்பு மாற்றப்படாது. பிறகு முயலவும்.')}</span>`;
           $('#applyEdits').disabled = true;
@@ -655,17 +655,17 @@ window.FNTools = window.FNTools || {};
           <button class="btn" id="docNew">${t('New document', 'புதிய ஆவணம்')}</button>
         </div>
         <div class="toolbar" id="docToolbar">
-          <button data-cmd="bold" title="Bold"><strong>B</strong></button>
-          <button data-cmd="italic" title="Italic"><em>I</em></button>
-          <button data-cmd="underline" title="Underline"><u>U</u></button>
+          <button data-cmd="bold" title="Bold" aria-label="Bold"><strong>B</strong></button>
+          <button data-cmd="italic" title="Italic" aria-label="Italic"><em>I</em></button>
+          <button data-cmd="underline" title="Underline" aria-label="Underline"><u>U</u></button>
           <button data-block="h1">H1</button>
           <button data-block="h2">H2</button>
           <button data-block="p">${t('Text', 'உரை')}</button>
           <button data-cmd="insertUnorderedList" title="${t('Bullet list', 'புள்ளிப் பட்டியல்')}">&bull; ${t('List', 'பட்டியல்')}</button>
           <button data-cmd="insertOrderedList" title="${t('Number list', 'எண் பட்டியல்')}">1. ${t('List', 'பட்டியல்')}</button>
-          <button data-cmd="justifyLeft" title="${t('Align left', 'இடது')}">&#8676;</button>
-          <button data-cmd="justifyCenter" title="${t('Align centre', 'நடு')}">&#8596;</button>
-          <button data-cmd="justifyRight" title="${t('Align right', 'வலது')}">&#8677;</button>
+          <button data-cmd="justifyLeft" title="${t('Align left', 'இடது')}" aria-label="${t('Align left', 'இடது')}">&#8676;</button>
+          <button data-cmd="justifyCenter" title="${t('Align centre', 'நடு')}" aria-label="${t('Align centre', 'நடு')}">&#8596;</button>
+          <button data-cmd="justifyRight" title="${t('Align right', 'வலது')}" aria-label="${t('Align right', 'வலது')}">&#8677;</button>
           <select id="fontSize" aria-label="${t('Font size', 'எழுத்து அளவு')}">
             <option value="2">${t('Small', 'சிறியது')}</option>
             <option value="3" selected>${t('Normal', 'சாதாரணம்')}</option>

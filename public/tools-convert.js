@@ -33,8 +33,8 @@ window.FNTools = window.FNTools || {};
         <img src="${item.img.src}" alt="${esc(item.name)}">
         <div class="small">${esc(item.name)}<br>${item.img.naturalWidth}×${item.img.naturalHeight}</div>
         <div class="thumb-actions">
-          <button data-act="left" data-i="${i}">&larr;</button>
-          <button data-act="right" data-i="${i}">&rarr;</button>
+          <button data-act="left" data-i="${i}" aria-label="Move left">&larr;</button>
+          <button data-act="right" data-i="${i}" aria-label="Move right">&rarr;</button>
           <button data-act="del" data-i="${i}">${t('Delete', 'நீக்கு')}</button>
         </div>
       </div>`).join('');
@@ -287,7 +287,7 @@ window.FNTools = window.FNTools || {};
       'வெட்ட, சுழற்ற, அளவு மாற்ற, நிறங்களைச் சரிசெய்ய, உரை சேர்க்க, PNG/JPG/WebP மாற்றவும்.')}
       ${dropzone('imgFile', 'image/*', false, 'Choose an image', 'படத்தைத் தேர்ந்தெடுக்கவும்')}
       <div id="imgMain" hidden>
-        <p style="text-align:center"><canvas id="imgCanvas" class="preview"></canvas></p>
+        <p class="canvas-wrap"><canvas id="imgCanvas" class="preview"></canvas></p>
         <div class="card">
           <h3>${t('Crop (percent from each side)', 'வெட்டு (ஒவ்வொரு பக்கத்திலிருந்தும் சதவீதம்)')}</h3>
           ${['l', 't', 'r', 'b'].map((k) => `
@@ -316,8 +316,8 @@ window.FNTools = window.FNTools || {};
             <label class="field"><span>${t('Text size', 'உரை அளவு')}</span>
               <input class="input" id="imgTextSize" type="number" min="12" max="300" value="48"></label>
             <label class="field"><span>${t('Text colour / position', 'உரை நிறம் / இடம்')}</span>
-              <span style="display:flex;gap:8px">
-                <input class="input" id="imgTextColor" type="color" value="#ffffff" style="width:70px">
+              <span class="flex-gap">
+                <input class="input color-input" id="imgTextColor" type="color" value="#ffffff" aria-label="Text colour">
                 <select class="input" id="imgTextPos">
                   <option value="bottom">${t('Bottom', 'கீழே')}</option>
                   <option value="centre">${t('Centre', 'நடுவில்')}</option>
@@ -441,7 +441,7 @@ window.FNTools = window.FNTools || {};
           <button class="btn" id="cDownload" disabled>${icon('download', 20)} ${t('Download compressed', 'சுருக்கியதைப் பதிவிறக்கு')}</button>
         </div>
         <div class="size-compare" id="cSizes"></div>
-        <p style="text-align:center"><canvas id="cCanvas" class="preview"></canvas></p>
+        <p class="canvas-wrap"><canvas id="cCanvas" class="preview"></canvas></p>
       </div>`;
     wireDropzone('cImgFile', async (files) => {
       cFile = files[0];
@@ -665,15 +665,15 @@ window.FNTools = window.FNTools || {};
         <div class="thumb">
           <img src="${enhance(p.canvas, p.mode).toDataURL('image/jpeg', 0.8)}" alt="${t('Page', 'பக்கம்')} ${i + 1}">
           <div class="small">${t('Page', 'பக்கம்')} ${i + 1}</div>
-          <select data-mode="${i}" class="input" style="min-height:44px;margin:6px 0">
+          <select data-mode="${i}" class="input" aria-label="Scan mode">
             <option value="colour" ${p.mode === 'colour' ? 'selected' : ''}>${t('Colour', 'நிறம்')}</option>
             <option value="grey" ${p.mode === 'grey' ? 'selected' : ''}>${t('Grey document', 'சாம்பல் ஆவணம்')}</option>
             <option value="bw" ${p.mode === 'bw' ? 'selected' : ''}>${t('Black & white', 'கருப்பு வெள்ளை')}</option>
           </select>
           <div class="thumb-actions">
-            <button data-act="left" data-i="${i}">&larr;</button>
-            <button data-act="right" data-i="${i}">&rarr;</button>
-            <button data-act="rotate" data-i="${i}">&#8635;</button>
+            <button data-act="left" data-i="${i}" aria-label="Move left">&larr;</button>
+            <button data-act="right" data-i="${i}" aria-label="Move right">&rarr;</button>
+            <button data-act="rotate" data-i="${i}" aria-label="Rotate">&#8635;</button>
             <button data-act="crop" data-i="${i}">${t('Crop edges', 'ஓரம் வெட்டு')}</button>
             <button data-act="del" data-i="${i}">${t('Delete', 'நீக்கு')}</button>
           </div>

@@ -2,7 +2,7 @@
 // File Nanban by CodeQor — offline shell.
 // Cache-first for the app shell and tool libraries already used, so the
 // app opens without internet. API data is NEVER cached.
-const CACHE = 'file-nanban-v2';
+const CACHE = 'file-nanban-v3';
 const SHELL = ['/', '/index.html', '/app.js', '/lib-fn.js', '/tools-editors.js',
   '/tools-convert.js', '/tools-hub.js', '/styles.css', '/manifest.webmanifest', '/icon.svg'];
 

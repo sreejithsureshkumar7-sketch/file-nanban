@@ -293,6 +293,12 @@ window.FNTools = window.FNTools || {};
     ]],
   ];
 
+  // File-type colour dot on converter chips — meaning only, muted shades.
+  const FT_CLASS = { pdf: 'ft-pdf', docx: 'ft-word', pptx: 'ft-ppt',
+    sheet: 'ft-sheet', xlsx: 'ft-sheet', csv: 'ft-sheet' };
+  const ftDot = (key) => (FT_CLASS[key]
+    ? `<span class="ft-dot ${FT_CLASS[key]}" aria-hidden="true"></span>` : '');
+
   function convertTool(app) {
     let from = 'pdf';
     let file = null;
@@ -309,7 +315,7 @@ window.FNTools = window.FNTools || {};
         <div class="btn-row" id="toRow"></div>
         <div id="convOptions"></div>
         <p class="notice" id="convNote" hidden></p>
-        <div class="progress" id="convProgress" hidden><div style="width:0%"></div></div>
+        <div class="progress" id="convProgress" hidden role="progressbar" aria-label="Progress"><div></div></div>
         <div class="btn-row">
           <button class="btn btn-primary" id="convRun" disabled>${icon('convert', 20)} ${t('Convert & download', 'மாற்றிப் பதிவிறக்கு')}</button>
         </div>
@@ -332,7 +338,8 @@ window.FNTools = window.FNTools || {};
     };
     function renderFrom() {
       $('#fromRow').innerHTML = CONVERSIONS.map(([key, label]) =>
-        `<button class="chip ${key === from ? 'active' : ''}" data-from="${key}">${esc(label)}</button>`).join('');
+        `<button class="chip ${key === from ? 'active' : ''}" data-from="${key}"
+          aria-pressed="${key === from}">${ftDot(key)}${esc(label)}</button>`).join('');
       $$('#fromRow [data-from]').forEach((b) => b.addEventListener('click', () => {
         from = b.dataset.from; file = null; to = null;
         $('#convFileInfo').textContent = '';
@@ -352,7 +359,8 @@ window.FNTools = window.FNTools || {};
     function renderTo() {
       const targets = CONVERSIONS.find(([k]) => k === from)[3];
       $('#toRow').innerHTML = targets.map(([key, label]) =>
-        `<button class="chip ${key === to ? 'active' : ''}" data-to="${key}">${esc(label)}</button>`).join('');
+        `<button class="chip ${key === to ? 'active' : ''}" data-to="${key}"
+          aria-pressed="${key === to}">${ftDot(key)}${esc(label)}</button>`).join('');
       $$('#toRow [data-to]').forEach((b) => b.addEventListener('click', () => {
         to = b.dataset.to; renderTo();
       }));
@@ -494,7 +502,7 @@ window.FNTools = window.FNTools || {};
             <div class="field"><span>&nbsp;</span>
               <button class="btn btn-primary" id="itOcr">${t('Read text from image', 'படத்திலிருந்து உரையைப் படி')}</button></div>
           </div>
-          <div class="progress" id="itProgress" hidden><div style="width:0%"></div></div>
+          <div class="progress" id="itProgress" hidden role="progressbar" aria-label="Progress"><div></div></div>
           <p class="muted small" id="itOcrStatus"></p>
           <label class="field"><span>${t('Extracted text (editable)', 'எடுத்த உரை (திருத்தலாம்)')}</span>
             <textarea class="input" id="itText" rows="8"></textarea></label>
@@ -520,7 +528,7 @@ window.FNTools = window.FNTools || {};
             <label class="field"><span>${t('Text colour', 'உரை நிறம்')}</span>
               <input class="input" id="itColor" type="color" value="#000000"></label>
             <label class="field"><span>${t('Style', 'பாணி')}</span>
-              <span style="display:flex;gap:14px;padding-top:12px">
+              <span class="check-row">
                 <label><input type="checkbox" id="itBold"> <strong>B</strong></label>
                 <label><input type="checkbox" id="itItalic"> <em>I</em></label>
               </span></label>

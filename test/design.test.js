@@ -45,7 +45,7 @@ test('design: no template blue, pastel category chips or landing-page blocks', (
   assert.match(read('index.html'), /name="theme-color" content="#B3261E"/);
 });
 
-test('design: quiet type (weights <=600), 6px radius scale, neutral dark mode', () => {
+test('design: quiet type (weights <=600), 8/6px radius scale, neutral dark mode', () => {
   const css = read('styles.css');
   assert.doesNotMatch(css, /font-weight:(700|800|900|bold)/);
   for (const f of uiFiles) {
@@ -53,11 +53,11 @@ test('design: quiet type (weights <=600), 6px radius scale, neutral dark mode', 
   }
   for (const m of css.matchAll(/border-radius:([^;}]+)/g)) {
     for (const part of m[1].trim().split(/\s+/)) {
-      assert.ok(['var(--radius)', '4px', '999px', '50%', '0'].includes(part),
+      assert.ok(['var(--radius)', 'var(--radius-s)', '4px', '999px', '50%', '0'].includes(part),
         `off-scale radius: ${m[1]}`);
     }
   }
-  assert.match(css, /--radius:6px/);
+  assert.match(css, /--radius:8px;--radius-s:6px/);
   // Dark mode is neutral charcoal, accent adjusted for AA — never blue.
   assert.match(css, /html\[data-theme="dark"\]\{[^}]*--bg:#171717/);
   assert.match(css, /html\[data-theme="dark"\]\{[^}]*--accent:#C93A32/);
@@ -87,4 +87,52 @@ test('design: sidebar groups, search and grouped tool list; all 11 tools present
   assert.match(lib, /stroke-width="1\.8"/); // single icon stroke width
   // Mobile sticky primary action bar above the bottom nav.
   assert.match(read('styles.css'), /\.btn-row:has\(> \.btn-primary\)\{position:sticky/);
+});
+
+test('design: owner prompt — 44px targets, file-type meaning colours, no buzzwords, 360px fit', () => {
+  const css = read('styles.css');
+  // One tap-target token, 44px minimum, used by every control family.
+  assert.match(css, /--tap:44px/);
+  for (const sel of ['.btn{', '.btn-small{', '.chip{', '.lang-btn,.icon-btn{',
+    '.side-nav a{', '.back-link{', '.swatch{']) {
+    const i = css.indexOf(sel);
+    assert.ok(i >= 0, sel);
+    assert.match(css.slice(i, i + 260), /var\(--tap\)/, `${sel} must use --tap`);
+  }
+  assert.doesNotMatch(css, /min-height:(3[0-9]|40|42)px/);
+  // File-type colours exist ONLY as meaning labels/dots.
+  for (const token of ['--ft-pdf:#B3261E', '--ft-word:#185ABD',
+    '--ft-ppt:#A63D00', '--ft-sheet:#0E6B38']) {
+    assert.ok(css.includes(token), token);
+  }
+  assert.match(css, /\.ftag\{/);
+  assert.match(css, /\.ft-dot\{/);
+  assert.match(read('app.js'), /class="ftag /);
+  assert.match(read('tools-hub.js'), /ft-dot/);
+  // No file-type colour as a background fill anywhere.
+  assert.doesNotMatch(css, /background:var\(--ft-/);
+  // Banned buzzwords (owner prompt Step 5).
+  for (const f of uiFiles) {
+    assert.doesNotMatch(read(f),
+      /revolutionary|seamless|cutting-edge|empower your/i, f);
+  }
+  // 360px phone: no fixed content width wider than 328px (360 - padding).
+  for (const m of css.matchAll(/(?:^|[^-])width:(\d+)px/g)) {
+    assert.ok(Number(m[1]) <= 328, `fixed width ${m[1]}px breaks 360px`);
+  }
+  for (const m of css.matchAll(/[;{]\s*min-width:(\d+)px/g)) {
+    assert.ok(Number(m[1]) <= 328, `min-width ${m[1]}px breaks 360px`);
+  }
+  // Radius system: 8px cards, 6px controls.
+  assert.match(css, /--radius:8px;--radius-s:6px/);
+  // Error/empty states + inline form error present (Step 4).
+  const app = read('app.js');
+  for (const token of ['empty-state', 'homeRetry', 'projectRetry',
+    'historyRetry', 'adminRetry', 'authError']) {
+    assert.ok(app.includes(token), token);
+  }
+  // Icon-only buttons carry aria-labels; no dead placeholder links.
+  for (const f of uiFiles) assert.ok(!read(f).includes('href="#"'), f);
+  assert.match(read('tools-convert.js'), /aria-label="Move left"/);
+  assert.match(read('tools-editors.js'), /aria-label="Bold"/);
 });

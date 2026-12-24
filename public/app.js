@@ -4,6 +4,11 @@
   const { state, t, esc, $, $$, toast, api, icon, busy } = FN;
   const app = $('#app');
 
+  // File-type tag shown only where the format is the meaning of the tool
+  // (PDF red / Word blue / PPT orange / Excel green — small label, no fill).
+  const FTAG = { ppt: ['PPTX', 'ft-ppt'], pdf: ['PDF', 'ft-pdf'],
+    doc: ['DOCX', 'ft-word'], doc2img: ['DOCX', 'ft-word'],
+    pdf2img: ['PDF', 'ft-pdf'], scanner: ['PDF', 'ft-pdf'] };
   const TOOLS = [
     ['ppt', 'ppt', 'PPT Editor', 'PPT திருத்தி',
       'Create and edit presentation slides. Download .pptx.',
@@ -112,7 +117,8 @@
               <a class="tool-row" href="#/${route}">
                 <span class="t-icon">${icon(ic, 22)}</span>
                 <span class="t-main">
-                  <span class="t-name">${t(nameEn, nameTa)}</span>
+                  <span class="t-name">${t(nameEn, nameTa)}${FTAG[route]
+                    ? `<span class="ftag ${FTAG[route][1]}">${FTAG[route][0]}</span>` : ''}</span>
                   <span class="t-desc">${t(descEn, descTa)}</span>
                 </span>
                 <span class="t-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span>
@@ -174,7 +180,13 @@
           </ul></div>`
         : `<div class="card"><p class="muted">${t('Nothing yet. Convert or edit a file and it will show here.',
           'இன்னும் எதுவும் இல்லை.')}</p></div>`}`;
-    } catch { box.innerHTML = ''; }
+    } catch {
+      box.innerHTML = `<div class="card empty-state"><p>${t(
+        'Could not load your projects. Check your connection and try again.',
+        'திட்டங்களை ஏற்ற முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.')}</p>
+        <button class="btn" id="homeRetry">${t('Try again', 'மீண்டும் முயற்சி')}</button></div>`;
+      $('#homeRetry').addEventListener('click', homePage);
+    }
   }
 
   /* ---------- auth ---------- */
@@ -191,11 +203,14 @@
           <input class="input" id="authEmail" type="email" autocomplete="email" required></label>
         <label class="field"><span>${t('Password', 'கடவுச்சொல்')}</span>
           <input class="input" id="authPassword" type="password"
-            autocomplete="${isRegister ? 'new-password' : 'current-password'}" required minlength="6"></label>
-        <button class="btn btn-primary" type="submit" style="width:100%">
+            autocomplete="${isRegister ? 'new-password' : 'current-password'}" required minlength="6"
+            aria-describedby="authHint authError">
+          <span class="field-hint" id="authHint">${t('At least 6 characters.', 'குறைந்தது 6 எழுத்துகள்.')}</span></label>
+        <p class="form-error" id="authError" role="alert" hidden></p>
+        <button class="btn btn-primary w-full" type="submit">
           ${isRegister ? t('Create account', 'கணக்கை உருவாக்கு') : t('Log in', 'உள்நுழை')}</button>
       </form>
-      <p class="muted" style="text-align:center">
+      <p class="muted text-center">
         ${isRegister
           ? `${t('Already have an account?', 'ஏற்கனவே கணக்கு உள்ளதா?')} <a href="#/login">${t('Log in', 'உள்நுழை')}</a>`
           : `${t('New here?', 'புதியவரா?')} <a href="#/register">${t('Create account', 'கணக்கை உருவாக்கு')}</a>`}
@@ -216,7 +231,12 @@
         applyChrome();
         toast(`${t('Welcome', 'வரவேற்கிறோம்')}, ${data.user.name.split(' ')[0]}.`);
         location.hash = '#/home';
-      } catch (err) { toast(err.message); } finally { done(); }
+      } catch (err) {
+        const box = $('#authError');
+        box.textContent = err.message;
+        box.hidden = false;
+        toast(err.message);
+      } finally { done(); }
     });
   }
 
@@ -238,10 +258,10 @@
       const { projects } = await api('/api/projects');
       const box = $('#projectBox');
       if (!projects.length) {
-        box.innerHTML = `<p class="muted">${t('No projects yet. Open the PPT Editor or Document Editor and press Save project.',
+        box.innerHTML = `<div class="empty-state"><p>${t('No projects yet. Open the PPT Editor or Document Editor and press Save project.',
           'திட்டங்கள் இன்னும் இல்லை.')}</p>
           <div class="btn-row"><a class="btn" href="#/ppt">${t('PPT Editor', 'PPT திருத்தி')}</a>
-          <a class="btn" href="#/doc">${t('Document Editor', 'ஆவணத் திருத்தி')}</a></div>`;
+          <a class="btn" href="#/doc">${t('Document Editor', 'ஆவணத் திருத்தி')}</a></div></div>`;
         return;
       }
       box.innerHTML = `<ul class="list">${projects.map((p) => `
@@ -267,7 +287,15 @@
           projectsPage();
         } catch (err) { toast(err.message); }
       }));
-    } catch (err) { toast(err.message); }
+    } catch (err) {
+      const box = $('#projectBox');
+      if (box) {
+        box.innerHTML = `<div class="empty-state"><p>${esc(err.message)}</p>
+          <button class="btn" id="projectRetry">${t('Try again', 'மீண்டும் முயற்சி')}</button></div>`;
+        $('#projectRetry').addEventListener('click', projectsPage);
+      }
+      toast(err.message);
+    }
   }
 
   /* ---------- history ---------- */
@@ -290,14 +318,23 @@
             <span class="grow">${esc(h.action)} <span class="muted small">${esc(h.detail || '')}</span></span>
             <span class="muted small">${new Date(h.created_at).toLocaleString()}</span></li>`).join('')}</ul>
            <div class="btn-row"><button class="btn btn-danger" id="clearHistory">${t('Clear history', 'வரலாற்றை அழி')}</button></div>`
-        : `<p class="muted">${t('No activity yet. Use any tool and it will appear here.', 'செயல்பாடு இன்னும் இல்லை.')}</p>`;
+        : `<div class="empty-state"><p>${t('No activity yet. Use any tool and it will appear here.', 'செயல்பாடு இன்னும் இல்லை.')}</p>
+           <a class="btn" href="#/home">${t('Open tools', 'கருவிகளைத் திற')}</a></div>`;
       const clearBtn = $('#clearHistory');
       if (clearBtn) clearBtn.addEventListener('click', async () => {
         if (!confirm(t('Clear all history?', 'வரலாறு முழுவதையும் அழிக்கவா?'))) return;
         await api('/api/history', { method: 'DELETE' });
         historyPage();
       });
-    } catch (err) { toast(err.message); }
+    } catch (err) {
+      const box = $('#historyBox');
+      if (box) {
+        box.innerHTML = `<div class="empty-state"><p>${esc(err.message)}</p>
+          <button class="btn" id="historyRetry">${t('Try again', 'மீண்டும் முயற்சி')}</button></div>`;
+        $('#historyRetry').addEventListener('click', historyPage);
+      }
+      toast(err.message);
+    }
   }
 
   /* ---------- more / about / privacy / terms / admin ---------- */
@@ -411,7 +448,15 @@
           ${stats.recentUsers.map((u) => `<tr><td>${esc(u.name)}</td><td>${esc(u.email)}</td>
             <td>${esc(u.role)}</td><td>${new Date(u.created_at).toLocaleDateString()}</td></tr>`).join('')}
           </tbody></table></div>`;
-    } catch (err) { toast(err.message); }
+    } catch (err) {
+      const box = $('#adminBox');
+      if (box) {
+        box.innerHTML = `<div class="empty-state"><p>${esc(err.message)}</p>
+          <button class="btn" id="adminRetry">${t('Try again', 'மீண்டும் முயற்சி')}</button></div>`;
+        $('#adminRetry').addEventListener('click', adminPage);
+      }
+      toast(err.message);
+    }
   }
 
   /* ---------- router ---------- */
