@@ -136,3 +136,15 @@ test('design: owner prompt — 44px targets, file-type meaning colours, no buzzw
   assert.match(read('tools-convert.js'), /aria-label="Move left"/);
   assert.match(read('tools-editors.js'), /aria-label="Bold"/);
 });
+
+test('no giant-icon regression: sized SVGs, critical sidebar CSS, network-first shell', () => {
+  const html = read('index.html');
+  const svgs = html.match(/<svg [^>]*>/g) || [];
+  assert.ok(svgs.length >= 20, 'sidebar/bottom-nav icons present');
+  for (const tag of svgs) assert.match(tag, /width="\d+" height="\d+"/, `icon has fixed size: ${tag}`);
+  assert.match(html, /\.sidebar\{display:none\}/, 'critical CSS hides desktop sidebar on mobile');
+  assert.match(html, /styles\.css\?v=\d+/, 'stylesheet is versioned');
+  const sw = read('sw.js');
+  assert.match(sw, /file-nanban-v4/, 'cache version bumped');
+  assert.match(sw, /Network first/, 'shell is network-first, never stale-mixed');
+});

@@ -8,46 +8,50 @@
 <meta name="theme-color" content="#B3261E">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/styles.css">
+<style>/* critical: never show desktop sidebar or giant icons if CSS is stale/missing */
+.sidebar{display:none}svg{flex:none}
+@media(min-width:1024px){.sidebar{display:flex}}
+</style>
+<link rel="stylesheet" href="/styles.css?v=4">
 </head>
 <body>
 <div class="shell">
   <aside class="sidebar">
     <a class="brand" href="#/home" aria-label="File Nanban">
       <span class="brand-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9.5 15.5 2 2 3.5-4"/></svg>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9.5 15.5 2 2 3.5-4"/></svg>
       </span>
       <span class="brand-text">File Nanban<small>by CodeQor</small></span>
     </a>
     <nav class="side-nav" aria-label="Tools">
-      <a href="#/home" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span data-en="All tools" data-ta="அனைத்துக் கருவிகள்">All tools</span></a>
+      <a href="#/home" data-nav="home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span data-en="All tools" data-ta="அனைத்துக் கருவிகள்">All tools</span></a>
       <p class="side-heading" data-en="Edit" data-ta="திருத்து">Edit</p>
-      <a href="#/ppt" data-nav="ppt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3M8 21h8"/><path d="M7 8h6M7 11h9"/></svg><span data-en="PPT Editor" data-ta="PPT திருத்தி">PPT Editor</span></a>
-      <a href="#/pdf" data-nav="pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 17c1.5-3 3-5 6-5M9 12h4"/></svg><span data-en="PDF Editor" data-ta="PDF திருத்தி">PDF Editor</span></a>
-      <a href="#/doc" data-nav="doc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg><span data-en="Document Editor" data-ta="ஆவணத் திருத்தி">Document Editor</span></a>
-      <a href="#/imgtext" data-nav="imgtext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M12 9v7M9.5 16h5"/></svg><span data-en="Image Text Editor" data-ta="பட உரைத் திருத்தி">Image Text Editor</span></a>
+      <a href="#/ppt" data-nav="ppt"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3M8 21h8"/><path d="M7 8h6M7 11h9"/></svg><span data-en="PPT Editor" data-ta="PPT திருத்தி">PPT Editor</span></a>
+      <a href="#/pdf" data-nav="pdf"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 17c1.5-3 3-5 6-5M9 12h4"/></svg><span data-en="PDF Editor" data-ta="PDF திருத்தி">PDF Editor</span></a>
+      <a href="#/doc" data-nav="doc"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg><span data-en="Document Editor" data-ta="ஆவணத் திருத்தி">Document Editor</span></a>
+      <a href="#/imgtext" data-nav="imgtext"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M12 9v7M9.5 16h5"/></svg><span data-en="Image Text Editor" data-ta="பட உரைத் திருத்தி">Image Text Editor</span></a>
       <p class="side-heading" data-en="Convert" data-ta="மாற்று">Convert</p>
-      <a href="#/convert" data-nav="convert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4"/><path d="M3 8h13"/><path d="m17 12 4 4-4 4"/><path d="M21 16H8"/></svg><span data-en="All Converters" data-ta="அனைத்து மாற்றிகள்">All Converters</span></a>
-      <a href="#/img2doc" data-nav="img2doc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="14" rx="2"/><circle cx="8" cy="10" r="1.6"/><path d="m3 17 5-4 4 3 3-2"/><path d="M19 9l2 2-2 2M21 11h-5"/></svg><span data-en="Image to Document" data-ta="படத்திலிருந்து ஆவணம்">Image to Document</span></a>
-      <a href="#/doc2img" data-nav="doc2img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v6"/><path d="M14 3v4h4"/><rect x="3" y="13" width="13" height="8" rx="2"/><circle cx="7.5" cy="16" r="1.2"/><path d="m3 20 4-3 3 2 3-2 3 2"/></svg><span data-en="Document to Image" data-ta="ஆவணத்திலிருந்து படம்">Document to Image</span></a>
-      <a href="#/pdf2img" data-nav="pdf2img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7l4 4v5"/><path d="M13 3v4h4"/><rect x="3" y="13" width="13" height="8" rx="2"/><path d="M18 16l2 2-2 2"/></svg><span data-en="PDF to Image" data-ta="PDF இலிருந்து படம்">PDF to Image</span></a>
+      <a href="#/convert" data-nav="convert"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4"/><path d="M3 8h13"/><path d="m17 12 4 4-4 4"/><path d="M21 16H8"/></svg><span data-en="All Converters" data-ta="அனைத்து மாற்றிகள்">All Converters</span></a>
+      <a href="#/img2doc" data-nav="img2doc"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="14" rx="2"/><circle cx="8" cy="10" r="1.6"/><path d="m3 17 5-4 4 3 3-2"/><path d="M19 9l2 2-2 2M21 11h-5"/></svg><span data-en="Image to Document" data-ta="படத்திலிருந்து ஆவணம்">Image to Document</span></a>
+      <a href="#/doc2img" data-nav="doc2img"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v6"/><path d="M14 3v4h4"/><rect x="3" y="13" width="13" height="8" rx="2"/><circle cx="7.5" cy="16" r="1.2"/><path d="m3 20 4-3 3 2 3-2 3 2"/></svg><span data-en="Document to Image" data-ta="ஆவணத்திலிருந்து படம்">Document to Image</span></a>
+      <a href="#/pdf2img" data-nav="pdf2img"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7l4 4v5"/><path d="M13 3v4h4"/><rect x="3" y="13" width="13" height="8" rx="2"/><path d="M18 16l2 2-2 2"/></svg><span data-en="PDF to Image" data-ta="PDF இலிருந்து படம்">PDF to Image</span></a>
       <p class="side-heading" data-en="Image" data-ta="படம்">Image</p>
-      <a href="#/image" data-nav="image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m3 18 6-5 4 3 3-2 5 4"/></svg><span data-en="Image Editor" data-ta="படத் திருத்தி">Image Editor</span></a>
-      <a href="#/compress" data-nav="compress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/><path d="m4 4 5 5M20 4l-5 5M4 20l5-5M20 20l-5-5"/></svg><span data-en="Compressor" data-ta="சுருக்கி">Compressor</span></a>
+      <a href="#/image" data-nav="image"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m3 18 6-5 4 3 3-2 5 4"/></svg><span data-en="Image Editor" data-ta="படத் திருத்தி">Image Editor</span></a>
+      <a href="#/compress" data-nav="compress"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/><path d="m4 4 5 5M20 4l-5 5M4 20l5-5M20 20l-5-5"/></svg><span data-en="Compressor" data-ta="சுருக்கி">Compressor</span></a>
       <p class="side-heading" data-en="Scan" data-ta="ஸ்கேன்">Scan</p>
-      <a href="#/scanner" data-nav="scanner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M3 12h18"/><path d="M8 8h8M8 16h5"/></svg><span data-en="Document Scanner" data-ta="ஆவண ஸ்கேனர்">Document Scanner</span></a>
+      <a href="#/scanner" data-nav="scanner"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M3 12h18"/><path d="M8 8h8M8 16h5"/></svg><span data-en="Document Scanner" data-ta="ஆவண ஸ்கேனர்">Document Scanner</span></a>
     </nav>
     <nav class="side-nav side-bottom" aria-label="Account">
-      <a href="#/projects" data-nav="projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span data-en="Projects" data-ta="திட்டங்கள்">Projects</span></a>
-      <a href="#/history" data-nav="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 8v4l3 2"/></svg><span data-en="History" data-ta="வரலாறு">History</span></a>
-      <a href="#/more" data-nav="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg><span data-en="Account" data-ta="கணக்கு">Account</span></a>
+      <a href="#/projects" data-nav="projects"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span data-en="Projects" data-ta="திட்டங்கள்">Projects</span></a>
+      <a href="#/history" data-nav="history"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 8v4l3 2"/></svg><span data-en="History" data-ta="வரலாறு">History</span></a>
+      <a href="#/more" data-nav="more"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg><span data-en="Account" data-ta="கணக்கு">Account</span></a>
     </nav>
   </aside>
   <div class="main-col">
     <header class="topbar">
       <a class="brand brand-mobile" href="#/home" aria-label="File Nanban">
         <span class="brand-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9.5 15.5 2 2 3.5-4"/></svg>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9.5 15.5 2 2 3.5-4"/></svg>
         </span>
         <span class="brand-text">File Nanban</span>
       </a>
@@ -72,17 +76,17 @@
   </div>
 </div>
 <nav class="bottomnav" aria-label="Mobile">
-  <a href="#/home" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span data-en="Tools" data-ta="கருவிகள்">Tools</span></a>
-  <a href="#/convert" data-nav="convert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4"/><path d="M3 8h13"/><path d="m17 12 4 4-4 4"/><path d="M21 16H8"/></svg><span data-en="Convert" data-ta="மாற்று">Convert</span></a>
-  <a href="#/scanner" data-nav="scanner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M3 12h18"/></svg><span data-en="Scan" data-ta="ஸ்கேன்">Scan</span></a>
-  <a href="#/projects" data-nav="projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span data-en="Projects" data-ta="திட்டங்கள்">Projects</span></a>
-  <a href="#/more" data-nav="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg><span data-en="Account" data-ta="கணக்கு">Account</span></a>
+  <a href="#/home" data-nav="home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span data-en="Tools" data-ta="கருவிகள்">Tools</span></a>
+  <a href="#/convert" data-nav="convert"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4"/><path d="M3 8h13"/><path d="m17 12 4 4-4 4"/><path d="M21 16H8"/></svg><span data-en="Convert" data-ta="மாற்று">Convert</span></a>
+  <a href="#/scanner" data-nav="scanner"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M3 12h18"/></svg><span data-en="Scan" data-ta="ஸ்கேன்">Scan</span></a>
+  <a href="#/projects" data-nav="projects"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span data-en="Projects" data-ta="திட்டங்கள்">Projects</span></a>
+  <a href="#/more" data-nav="more"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg><span data-en="Account" data-ta="கணக்கு">Account</span></a>
 </nav>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-<script src="/lib-fn.js" defer></script>
-<script src="/tools-editors.js" defer></script>
-<script src="/tools-convert.js" defer></script>
-<script src="/tools-hub.js" defer></script>
-<script src="/app.js" defer></script>
+<script src="/lib-fn.js?v=4" defer></script>
+<script src="/tools-editors.js?v=4" defer></script>
+<script src="/tools-convert.js?v=4" defer></script>
+<script src="/tools-hub.js?v=4" defer></script>
+<script src="/app.js?v=4" defer></script>
 </body>
 </html>

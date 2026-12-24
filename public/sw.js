@@ -1,8 +1,10 @@
 'use strict';
 // File Nanban by CodeQor — offline shell.
-// Cache-first for the app shell and tool libraries already used, so the
-// app opens without internet. API data is NEVER cached.
-const CACHE = 'file-nanban-v3';
+// NETWORK-FIRST for the app shell (HTML/CSS/JS) so a new design is never
+// mixed with stale cached files (that once showed giant unstyled icons).
+// Cache is only the offline fallback. Vendor libraries + OCR data are
+// cache-first (large, versioned by package). API data is NEVER cached.
+const CACHE = 'file-nanban-v4';
 const SHELL = ['/', '/index.html', '/app.js', '/lib-fn.js', '/tools-editors.js',
   '/tools-convert.js', '/tools-hub.js', '/styles.css', '/manifest.webmanifest', '/icon.svg'];
 
@@ -24,9 +26,12 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith('/api/')) return;
-  event.respondWith(
-    caches.match(request, { ignoreSearch: true }).then((cached) => {
-      const network = fetch(request)
+
+  const isShell = url.pathname === '/' || /\.(html|css|js|webmanifest)$/.test(url.pathname);
+  if (isShell) {
+    // Network first: always the newest matching HTML+CSS+JS together.
+    event.respondWith(
+      fetch(request)
         .then((res) => {
           if (res && res.ok) {
             const copy = res.clone();
@@ -34,12 +39,22 @@ self.addEventListener('fetch', (event) => {
           }
           return res;
         })
-        .catch(() => null);
-      if (cached) {
-        event.waitUntil(network);
-        return cached;
-      }
-      return network.then((res) => res || caches.match('/index.html'));
+        .catch(() => caches.match(request, { ignoreSearch: true })
+          .then((cached) => cached || caches.match('/index.html')))
+    );
+    return;
+  }
+  // Vendor libraries, OCR language data, icons: cache-first.
+  event.respondWith(
+    caches.match(request, { ignoreSearch: true }).then((cached) => {
+      if (cached) return cached;
+      return fetch(request).then((res) => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE).then((cache) => cache.put(request, copy));
+        }
+        return res;
+      });
     })
   );
 });

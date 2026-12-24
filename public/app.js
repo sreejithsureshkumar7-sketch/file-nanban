@@ -121,7 +121,7 @@
                     ? `<span class="ftag ${FTAG[route][1]}">${FTAG[route][0]}</span>` : ''}</span>
                   <span class="t-desc">${t(descEn, descTa)}</span>
                 </span>
-                <span class="t-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span>
+                <span class="t-chev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span>
               </a>
             </li>`).join('')}
           </ul>
