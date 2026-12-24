@@ -1,199 +1,130 @@
-# File Nanban by CodeQor — Design Analysis & System
+# File Nanban — Design
 
-Built like a product a developer/designer would ship: analysed against how
-real file tools work, one colour system with a reason for every colour, no
-decorative "AI look". Patterns only were studied — no branding, assets or
-copy from any existing product.
+Redesigned 2026-12-24 after the owner saw the live app and said it did
+not look developer-designed. He was right: v1 used a generic template
+system (Untitled-UI blue `#175CD3`, hero section, pastel category icon
+chips, 2–4 column card grid, 700/800 weights, blue-tinted dark mode).
+This version is a utilitarian product UI. Design-only change: all 11
+tools, converters, proper PDF/image text edit, auth/projects/history/
+admin, English+தமிழ் and PWA behaviour are unchanged.
 
-## 1. What real file tools teach (pattern analysis)
+## 1. What real file tools do (analysis)
 
-**iLovePDF / Smallpdf pattern — tool grid + dropzone.**
-Users arrive with one job ("compress this PDF"), not to browse. The home
-screen is therefore a grid of clearly named tools, each one tap from work.
-Inside a tool the flow is always: **drop/choose file → options → process →
-download**. File Nanban follows exactly this: 11 tool cards on home, every
-tool opens with a large dropzone (tap-to-browse + drag-and-drop), options
-are visible before processing, and the download button is the single
-primary action. No tool needs more than 3 obvious steps.
+Patterns observed in iLovePDF, Smallpdf, Adobe Acrobat web and Google
+Drive — patterns only, no branding or assets copied:
 
-**Adobe Acrobat pattern — editor toolbar + page rail.**
-For editing (PDF pages, slides), professionals expect the document in the
-centre, pages/slides as thumbnails on the side, and actions grouped above.
-The PDF Editor shows a page-thumbnail grid with per-page actions
-(move/rotate/delete/select) and tabs separating *Pages*, *Edit text
-properly* and *Extract text* — three different jobs that must not be mixed.
-The PPT Editor uses a slide rail + preview + editor panel.
+- **No landing page.** The app opens on the tools. iLovePDF/Smallpdf
+  home = a plain list of tool names with one-line descriptions;
+  marketing copy lives on separate pages. A hero inside a tool app is
+  a template tell.
+- **Grouped navigation, always visible.** Acrobat web and Drive keep a
+  slim left sidebar with grouped destinations; the current tool is
+  highlighted with a quiet background + accent marker, not a filled
+  pill. Account/history sit at the bottom of the rail.
+- **Monochrome icons.** Real tools use one ink/grey line-icon set.
+  Colour appears only where it carries meaning (status, primary
+  action), never as pastel decoration behind every icon.
+- **One accent, used sparingly.** Smallpdf red, Acrobat red: logo,
+  primary action, active state, focus. Everything else is neutral
+  grey. Rainbow category colours read as a template kit.
+- **Tool page = dropzone first.** Big dashed drop area, accepted
+  types stated, options in a plain panel, one obvious primary action,
+  then a result panel with download. Editors put a compact grey
+  toolbar over a neutral grey canvas (Acrobat/Docs), small icon
+  buttons — not floating cards.
+- **Dense, quiet type.** 13–14px UI text, medium weights, small grey
+  uppercase section labels. Oversized titles and 800-weight labels
+  are landing-page habits.
+- **Mobile = list + bottom nav.** Rows (icon, name, one-line
+  description, chevron) scan faster than a 2-column card grid and
+  keep 11 tools reachable without marketing blocks in between.
 
-**Google Docs / Drive pattern — documents you own.**
-Saved work is a simple list (name, type, updated time, open/delete), the
-editor has a familiar formatting toolbar, and autosave is stated in plain
-words ("Autosaved on this device"). Projects and History follow this list
-pattern; the Document Editor toolbar mirrors Docs order (B/I/U, headings,
-lists, alignment, size, colour).
+## 2. Colour system
 
-**Canva pattern — side controls, live preview.**
-For visual tools (image editor, scanner, image text), controls sit beside
-a live preview and every change is visible immediately. Sliders show their
-value; the preview *is* the final image, so there is no surprise at
-download.
+Chosen for a document tool, the way Acrobat/Smallpdf choose: document
+red is the colour users already associate with PDF/files, and it is
+the only saturated colour in the interface.
 
-### Information architecture
-- **Home** = tool grid (the product). Account value (recent projects /
-  activity) is below the grid, never blocking the tools.
-- **Converters** is its own hub because "convert X to Y" is the most common
-  real-world job: *I have a… → choose file → I want a… → convert*. Every
-  pair is listed; text-based conversions are labelled before converting.
-- **Bottom nav (phone):** Home, Convert, Projects, History, More — the five
-  places a returning user goes. Desktop uses a top bar with the same items.
-- Guest-first: every tool works without login. An account only adds saved
-  projects + history. People will not register before seeing a tool work.
-
-### User flow per tool (3 steps or fewer)
-1. Choose/drop file(s) — validated immediately with a friendly error.
-2. See options + preview; adjust.
-3. One primary button → download, with sizes/result stated, and the tool
-   stays ready to do another file.
-
-## 2. Colour system (chosen like a professional)
-
-One primary, a neutral grey scale, semantic colours, and **familiar
-file-type category tints** — the colours users already associate with file
-types from years of Office/PDF use. Category colour appears only as a small
-icon chip tint, never as rainbow cards or gradients.
-
-| Token | Light | Dark | Why |
+| Token | Light | Dark | Use |
 |---|---|---|---|
-| Primary | `#175CD3` (hover `#1849A9`) | `#1570EF` button (hover `#175CD3`) / `#84ADFF` links | Trustworthy product blue; primary actions only |
-| Text | `#101828` | `#F2F4F7` | Near-black/near-white, not pure |
-| Muted text | `#475467` | `#98A2B3` | Secondary labels, still AA |
-| Background | `#F9FAFB` | `#0C111D` | Quiet neutral so documents stand out |
-| Surface | `#FFFFFF` | `#161B26` | Cards/panels |
-| Border | `#D0D5DD` | `#2E3648` | Structure via borders, not heavy shadows |
-| Success | `#067647` | `#32D583` | "Smaller by X%", done states |
-| Warning | `#B54708` | `#FDB022` | Consent/limit notices |
-| Error | `#B42318` | `#F97066` | Failures, delete |
-| PDF category | `#B42318` on `#FEF3F2` | `#FECDCA` on `#3A1D1A` | Familiar PDF red family |
-| Document category | `#175CD3` on `#EFF8FF` | `#B2DDFF` on `#102A43` | Familiar Word blue family |
-| PPT category | `#B54708` on `#FFFAEB` | `#FEDF89` on `#3A2A10` | Familiar PowerPoint orange family |
-| Spreadsheet | `#067647` on `#ECFDF3` | `#A6F4C5` on `#0E2E22` | Familiar Excel green family |
-| Image category | `#6941C6` on `#F4F3FF` | `#D9D6FE` on `#2A2145` | Restrained violet for media |
-| Utility category | `#363F72` on `#EEF4FF` | `#C7D2FE` on `#1E2440` | Slate/indigo for scanner/compressor |
+| `--bg` | `#FAFAF9` | `#171717` | Page background (warm near-white / neutral charcoal, never blue-tinted) |
+| `--surface` | `#FFFFFF` | `#1F1F1F` | Panels, list, inputs |
+| `--surface2` | `#F4F4F2` | `#262626` | Sidebar, toolbar, hover fills |
+| `--text` | `#1A1A18` | `#F2F2F0` | Ink text |
+| `--muted` | `#5C5C57` | `#B8B8B2` | Descriptions, secondary text |
+| `--border` | `#E3E3DE` | `#333330` | 1px dividers/borders |
+| `--accent` | `#B3261E` | `#C93A32` (button) / `#F0938B` (links) | Logo, primary buttons, active nav, focus ring |
+| `--ok` / `--warn` | `#067647` / `#B54708` | `#32D583` / `#FDB022` | Status only |
 
-Slide themes inside the PPT editor are *content* choices for the user's
-presentation (blue default, plus violet/teal/light/dark/rose/green) — they
-are not the app's UI palette.
+Rules: icons are monochrome ink/grey; no category colours; no
+gradients, glow or glass; flat surfaces with 1px borders and 6px
+radius; the only shadow in the app is on the toast (a floating
+element). Generated content (slide themes, document heading colour,
+canvas backgrounds in exports) is user content and is not part of the
+UI palette.
 
-### WCAG AA contrast (computed, both themes)
-All text pairs pass AA (4.5:1 or better):
-- Light text on background 16.98:1, on surface 17.75:1
-- Light muted on surface 7.69:1, on background 7.36:1
-- White on primary button 5.99:1, hover 8.19:1
-- Category icon pairs: PDF 6.05:1, Document 5.57:1, PPT 5.20:1,
-  Spreadsheet 5.40:1, Image 6.02:1, Utility 9.01:1
-- Error on white 6.57:1, Success on white 5.69:1
-- Dark text on background 17.12:1, on surface 15.64:1
-- Dark muted on surface 6.69:1, on background 7.32:1
-- White on dark primary button 4.57:1, dark link on surface 7.71:1
-- Dark category pairs 10.2–10.8:1
+### WCAG AA contrast (computed)
 
-## 3. Anti "AI-look" rules applied
-None of: purple/blue gradients, gradient blobs/glows, glassmorphism, emoji
-icons, over-rounded corners everywhere, buzzword hero, fake stats or
-testimonials, lorem ipsum, mixed icon styles, floating unaligned cards.
-Instead:
-- 4/8px spacing scale; one radius scale (8px controls, 12px cards).
-- Subtle 1px borders over shadows (one soft shadow token).
-- One SVG line-icon set, single 1.8 stroke width, round caps.
-- Typography: Inter/system stack with "Noto Sans Tamil" fallback so Tamil
-  renders properly; clear hierarchy (tool title, section, body, muted).
-- Real labels in English + தமிழ் on every screen; numbers shown are real
-  (page counts, file sizes, % saved) — nothing decorative.
-- Dark mode designed with its own tokens, not inverted light mode.
-- `prefers-reduced-motion` respected; focus-visible rings; 44px+ touch
-  targets; grids collapse 4→3→2 columns so phones never scroll sideways.
+Light: text on bg 16.7:1, text on surface 17.4:1, muted on surface
+6.7:1, muted on sidebar 6.3:1, white on accent button 6.5:1, accent
+link on surface 6.5:1, ok 5.7:1, warn 5.4:1.
+Dark: text on bg 16.0:1, text on surface 14.5:1, muted on bg 9.0:1,
+muted on surface 8.2:1, white on accent button 5.1:1, link on bg
+7.9:1, ok 8.5:1, warn 8.9:1, danger 5.9:1. All ≥ 4.5:1.
 
-## 4. UX states (every tool)
-Empty state with one clear upload action; drag-and-drop + tap-to-browse;
-file-type validation with friendly English/தமிழ் error; processing state
-on the button (spinner + label) and progress bar for OCR/conversion;
-success toast + result line with filename/size, tool ready for another
-file; error recovery (message says what to do next, file unchanged);
-disabled states until input is valid; offline bar + cached shell;
-guest vs logged-in states stated plainly.
+## 3. Typography & spacing
 
-## 5. Honesty in the UI
-Limits are written where the user decides, not hidden: text-based
-conversions say layout simplifies; proper PDF text edit explains font
-matching and the one-time server consent; OCR says accuracy depends on
-clarity; compressor always shows before/after sizes even when the saving
-is small or zero.
+System font stack (`system-ui … "Noto Sans Tamil"` fallback so Tamil
+renders in a proper Tamil face). Sizes: 12 (labels), 13 (descriptions,
+secondary), 14 (UI base), 15 (tool names), 16 (brand/section),
+20 (page titles). Weights 400/500/600 only — nothing heavier.
+Spacing in 4/8px steps; radius 6px everywhere (4px inside thumbs/
+toolbar buttons); borders 1px.
 
-## 6. Tool screens
-1. PPT Editor — slide rail (mini previews), editor (title, bullets one per
-   line, notes), add/duplicate/delete/move, theme swatches, export .pptx,
-   import .pptx (text extracted, design simplified — stated).
-2. PDF Editor — tabs: Pages (thumbnails, rotate/delete/move/select,
-   merge, split, watermark, page numbers), Edit text properly (tap text
-   or drag region, old text removed by redaction, closest font), Extract
-   text (per-page editable text, OCR fallback for scanned pages).
-3. Document Editor — formatting toolbar, word count, autosave on device,
-   import .docx/.txt, export DOCX/PDF/TXT/HTML.
-4. All Converters — from/to picker covering PDF/DOCX/PPTX/TXT/HTML/
-   Image/XLSX/CSV/JSON pairs, honest notes per pair.
-5. Image Text Editor — OCR (English+Tamil) to editable text; replace text
-   on the image with background reconstruction (inpainting), sampled
-   colour/size, undo, preview = final.
-6. Image to Document — multi-image, reorder, page size/orientation,
-   PDF/DOCX/PPTX.
-7. Document to Image — type/import, rendered PNG pages, single + ZIP.
-8. PDF to Image — scale + PNG/JPG, previews, single + ZIP.
-9. Image Editor — crop, rotate/flip, resize, colour sliders, text
-   overlay, PNG/JPG/WebP.
-10. Compressor — Image (quality/max width/target KB), PDF (optimise or
-    picture method, labelled), ZIP; before/after + % saved always.
-11. Document Scanner — camera (rear preferred) + photo fallback,
-    multi-page tray, colour/grey/black-and-white cleanup, rotate/crop,
-    reorder/delete, PDF/images export.
+## 4. Layout
 
-## 7. Developer-made audit (2026-12-23, second pass)
+- **Desktop ≥1024px:** 232px sticky left sidebar (brand, All tools,
+  grouped nav — Edit / Convert / Image / Scan — then Projects,
+  History, Account pinned at the bottom), slim top bar with
+  language/theme/login, main column max 960px.
+- **Mobile:** compact top bar (brand, தமிழ்/English, theme, login),
+  grouped tool **list** (monochrome icon, name, one-line description,
+  chevron; small grey caps section headings), bottom nav
+  (Tools / Convert / Scan / Projects / Account).
+- **Home:** "All tools" title, one-line privacy note, search box
+  filtering the list live, grouped sections, then recent
+  projects/activity (or a plain account panel for guests). No hero,
+  no marketing copy, no privacy banner.
+- **Tool pages:** back link (breadcrumb), 20px title, one-line note,
+  one-line privacy note, large dashed dropzone ("Drop file here or
+  browse" + accepted types; no size limit is claimed because none is
+  enforced — files are processed on-device), options in a plain
+  bordered panel, file/thumbnail rows with remove actions, result
+  panel with download. On mobile the row carrying the primary action
+  sticks above the bottom nav.
+- **Editors:** compact grey toolbar (36px icon buttons) over a white
+  page / neutral grey canvas stage, like Acrobat/Docs.
 
-Re-audited against real file-tool products (iLovePDF/Smallpdf utility
-pattern) after the owner set the standard: developer-made, not AI-made.
-The first build was already close — verified clean: no gradients, glow,
-glassmorphism, emoji icons, buzzword hero or fake stats anywhere in
-`public/`; one SVG line-icon set (1.8 stroke); file-type colours only as
-small icon-chip tints; flat surfaces with 1px borders and one soft
-shadow token. Remaining AI-look / consistency items found and fixed:
+## 5. Controls
 
-1. **Old purple palette leftovers** (from before the blue system):
-   image-text selection box `rgba(109,40,217,.15)`, PDF watermark in
-   violet, document-editor default text colour and Document-to-Image
-   body/page-number colours in purple-black/lavender-grey, slide-picture
-   renders in lavender text, and a lavender PWA splash background.
-   All now use the blue/neutral tokens (`#101828`, `#667085`, `#D1E9FF`,
-   slate-grey watermark, `#F9FAFB` splash).
-2. **Dark-mode AA breaks**: links/bottom-nav used the button blue on
-   dark surfaces (3.77:1) and primary-button hover used the light link
-   blue behind white text (2.23:1). Split into `--link` (dark `#84ADFF`,
-   7.71:1 on surface) and `--primary-hover` (dark `#175CD3`, white text
-   5.99:1). Focus rings now use `--link` in both themes.
-3. **Second CTA colour**: an unused green `.btn-accent` (white on dark
-   green was 1.91:1) removed — one primary action colour only; green
-   stays semantic (success/privacy shield). Dead `.kbd-note`/`.error-box`
-   CSS removed with it.
-4. **Radius/spacing/type drift** vs the stated system: 9/10/14px radii,
-   pill filter chips, 13/14/18px spacing and ~10 near-duplicate font
-   sizes normalised to the documented scale — 8px controls / 12px cards
-   (pills only for badges + progress bar), 4/8px spacing steps, type
-   .75/.875/1/1.25rem with display clamps for titles. Duplicate
-   patch-on-patch rules (`.hero`, tool-card icon/hover) consolidated.
-5. **Touch target**: PDF/image thumbnail action buttons were 40px;
-   now 44px minimum like every other control.
-6. **Warning colour** was three different ambers (offline bar, `.warn`
-   border, `--warn` token); now one `--warn-bg`/`--warn-text` pair
-   (AA both themes: 5.20:1 light, 10.62:1 dark).
+Buttons 40px (36px small): primary solid accent, secondary white with
+grey border, danger is a red text-button. Chips are neutral; the
+active chip is ink-filled, not accent-filled. Inputs 40px, 6px
+radius, accent focus ring. Touch targets ≥36px in toolbars, ≥40px
+elsewhere, tool rows 56px. Dark mode is neutral charcoal with the
+same red accent adjusted for AA. Reduced-motion is respected.
 
-Guarded by `test/design.test.js` (no gradients/glow/emoji, no purple
-leftovers, radius scale, 44px targets, dark tokens, 11 tool cards).
-Slide themes remain user content choices, not UI palette. No tool,
-feature, privacy behaviour or backend changed in this pass.
+## 6. Icons
+
+One inline SVG line set, single stroke width (1.8), monochrome
+`currentColor`. No emoji anywhere in the UI.
+
+## 7. Guardrails (enforced by test/design.test.js)
+
+No gradients/glow/glass/emoji; no template blue (`#175CD3` family) or
+pastel category tokens in UI code; no hero/tool-grid/card-grid
+classes; weights ≤600 in CSS; radius only 6px/4px/999px/50%/0;
+box-shadow only via the toast token; sidebar groups + search + tool
+list present; all 11 tool routes present; manifest theme matches the
+accent. Slide themes and export-canvas colours are user content and
+are excluded from the palette scan.

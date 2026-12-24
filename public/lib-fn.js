@@ -505,9 +505,9 @@ window.FN = (() => {
     return `<a class="back-link" href="#/home">&larr; ${t('All tools', 'அனைத்துக் கருவிகள்')}</a>
       <h1 class="tool-title">${t(titleEn, titleTa)}</h1>
       ${noteEn ? `<p class="tool-note">${t(noteEn, noteTa)}</p>` : ''}
-      <p class="privacy-strip">${icon('shield', 18)} ${t(
-        'Your files stay on this device. Nothing is uploaded.',
-        'உங்கள் கோப்புகள் இந்தச் சாதனத்திலேயே இருக்கும். எதுவும் பதிவேற்றப்படாது.')}</p>`;
+      <p class="privacy-note">${icon('shield', 15)} ${t(
+        'Files stay on this device — nothing is uploaded.',
+        'கோப்புகள் இந்தச் சாதனத்திலேயே இருக்கும் — எதுவும் பதிவேற்றப்படாது.')}</p>`;
   }
   function busy(btn, label) {
     if (!btn) return () => {};

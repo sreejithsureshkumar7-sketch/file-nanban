@@ -7,37 +7,37 @@
   const TOOLS = [
     ['ppt', 'ppt', 'PPT Editor', 'PPT திருத்தி',
       'Create and edit presentation slides. Download .pptx.',
-      'விளக்கக்காட்சி ஸ்லைடுகளை உருவாக்கித் திருத்தவும்.', 'cat-ppt'],
+      'விளக்கக்காட்சி ஸ்லைடுகளை உருவாக்கித் திருத்தவும்.', 'edit'],
     ['pdf', 'pdf', 'PDF Editor', 'PDF திருத்தி',
       'Pages, merge, split, watermark — and properly replace text inside.',
-      'பக்கங்கள், இணைப்பு, பிரிப்பு, உரை மாற்றம்.', 'cat-pdf'],
+      'பக்கங்கள், இணைப்பு, பிரிப்பு, உரை மாற்றம்.', 'edit'],
     ['doc', 'doc', 'Document Editor', 'ஆவணத் திருத்தி',
       'Write documents. Download DOCX, PDF, TXT, HTML.',
-      'ஆவணங்களை எழுதவும். DOCX, PDF பதிவிறக்கவும்.', 'cat-doc'],
+      'ஆவணங்களை எழுதவும். DOCX, PDF பதிவிறக்கவும்.', 'edit'],
     ['convert', 'convert', 'All Converters', 'அனைத்து மாற்றிகள்',
       'PDF, Word, PPT, Excel, image, HTML — every conversion in one place.',
-      'PDF, Word, PPT, Excel, படம் — அனைத்து மாற்றங்களும்.', 'cat-convert'],
+      'PDF, Word, PPT, Excel, படம் — அனைத்து மாற்றங்களும்.', 'convert'],
     ['imgtext', 'imgText', 'Image Text Editor', 'பட உரைத் திருத்தி',
       'Read text from an image (OCR) and replace text on the image.',
-      'படத்திலிருந்து உரையைப் படித்து மாற்றவும்.', 'cat-image'],
+      'படத்திலிருந்து உரையைப் படித்து மாற்றவும்.', 'edit'],
     ['img2doc', 'img2doc', 'Image to Document', 'படத்திலிருந்து ஆவணம்',
       'Photos into PDF, DOCX or PPTX.',
-      'புகைப்படங்களை PDF, DOCX ஆக்கவும்.', 'cat-image'],
+      'புகைப்படங்களை PDF, DOCX ஆக்கவும்.', 'convert'],
     ['doc2img', 'doc2img', 'Document to Image', 'ஆவணத்திலிருந்து படம்',
       'Document pages as PNG images.',
-      'ஆவணப் பக்கங்களை PNG படங்களாக்கவும்.', 'cat-doc'],
+      'ஆவணப் பக்கங்களை PNG படங்களாக்கவும்.', 'convert'],
     ['pdf2img', 'pdf2img', 'PDF to Image', 'PDF இலிருந்து படம்',
       'Every PDF page as PNG or JPG.',
-      'ஒவ்வொரு PDF பக்கமும் PNG அல்லது JPG.', 'cat-pdf'],
+      'ஒவ்வொரு PDF பக்கமும் PNG அல்லது JPG.', 'convert'],
     ['image', 'image', 'Image Editor', 'படத் திருத்தி',
       'Crop, rotate, colours, text, format convert.',
-      'வெட்டு, சுழற்று, நிறங்கள், உரை.', 'cat-image'],
+      'வெட்டு, சுழற்று, நிறங்கள், உரை.', 'image'],
     ['compress', 'compress', 'Compressor', 'சுருக்கி',
       'Make images, PDFs and files smaller.',
-      'படங்கள், PDF, கோப்புகளைச் சிறியதாக்கவும்.', 'cat-tool'],
+      'படங்கள், PDF, கோப்புகளைச் சிறியதாக்கவும்.', 'image'],
     ['scanner', 'scanner', 'Document Scanner', 'ஆவண ஸ்கேனர்',
       'Camera scan to a clean PDF.',
-      'கேமரா ஸ்கேனைச் சுத்தமான PDF ஆக்கவும்.', 'cat-tool'],
+      'கேமரா ஸ்கேனைச் சுத்தமான PDF ஆக்கவும்.', 'scan'],
   ];
 
   function applyChrome() {
@@ -84,35 +84,72 @@
   }
 
   /* ---------- home ---------- */
+  const GROUPS = [
+    ['edit', 'Edit', 'திருத்து'],
+    ['convert', 'Convert', 'மாற்று'],
+    ['image', 'Image', 'படம்'],
+    ['scan', 'Scan', 'ஸ்கேன்'],
+  ];
   async function homePage() {
     app.innerHTML = `
-      <section class="hero">
-        <h1>${t('Every file job, one app.', 'அனைத்துக் கோப்பு வேலைகளும், ஒரே செயலி.')}</h1>
-        <p>${t('PPT, PDF, documents, images, conversions, compression and scanning — free, on your phone, without uploading your files.',
-          'PPT, PDF, ஆவணங்கள், படங்கள், மாற்றங்கள், சுருக்கம், ஸ்கேன் — இலவசம், உங்கள் கைபேசியில், கோப்புகளைப் பதிவேற்றாமல்.')}</p>
-      </section>
-      <p class="privacy-strip">${icon('shield', 18)} ${t(
-        'Your files stay on this device. Tools work without login; an account only saves your projects and history.',
-        'உங்கள் கோப்புகள் இந்தச் சாதனத்திலேயே இருக்கும். உள்நுழையாமலும் கருவிகள் வேலை செய்யும்.')}</p>
-      <div class="tool-grid">
-        ${TOOLS.map(([route, ic, en, ta, descEn, descTa, cat]) => `
-          <a class="tool-card ${cat}" href="#/${route}">
-            <span class="t-icon">${icon(ic, 26)}</span>
-            <h3>${t(en, ta)}</h3>
-            <p>${t(descEn, descTa)}</p>
-          </a>`).join('')}
+      <h1 class="home-title">${t('All tools', 'அனைத்துக் கருவிகள்')}</h1>
+      <p class="privacy-note">${icon('shield', 15)} ${t(
+        'Files stay on this device — nothing is uploaded. Tools work without login.',
+        'கோப்புகள் இந்தச் சாதனத்திலேயே இருக்கும் — எதுவும் பதிவேற்றப்படாது.')}</p>
+      <label class="search-box">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="toolSearch" type="search" autocomplete="off"
+          placeholder="${t('Search tools — try PDF, convert, scan…', 'கருவிகளைத் தேடவும் — PDF, மாற்று, ஸ்கேன்…')}"
+          aria-label="${t('Search tools', 'கருவிகளைத் தேடவும்')}">
+      </label>
+      <div id="toolSections">
+      ${GROUPS.map(([key, en, ta]) => `
+        <section class="tool-section" data-group="${key}">
+          <h2>${t(en, ta)}</h2>
+          <ul class="tool-list">
+          ${TOOLS.filter((tool) => tool[6] === key).map(([route, ic, nameEn, nameTa, descEn, descTa]) => `
+            <li data-search="${esc((nameEn + ' ' + nameTa + ' ' + descEn + ' ' + route).toLowerCase())}">
+              <a class="tool-row" href="#/${route}">
+                <span class="t-icon">${icon(ic, 22)}</span>
+                <span class="t-main">
+                  <span class="t-name">${t(nameEn, nameTa)}</span>
+                  <span class="t-desc">${t(descEn, descTa)}</span>
+                </span>
+                <span class="t-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span>
+              </a>
+            </li>`).join('')}
+          </ul>
+        </section>`).join('')}
+      <p class="no-results" id="noResults" hidden>${t(
+        'No tool matches that search.', 'அந்தத் தேடலுக்குக் கருவி இல்லை.')}</p>
       </div>
       <div id="homeAccount"></div>`;
+    $('#toolSearch').addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      let anyVisible = false;
+      $$('#toolSections .tool-section').forEach((section) => {
+        let sectionVisible = false;
+        $$('li[data-search]', section).forEach((li) => {
+          const show = !q || li.dataset.search.includes(q);
+          li.hidden = !show;
+          if (show) sectionVisible = true;
+        });
+        section.hidden = !sectionVisible;
+        if (sectionVisible) anyVisible = true;
+      });
+      $('#noResults').hidden = anyVisible;
+    });
     const box = $('#homeAccount');
     if (!state.user) {
-      box.innerHTML = `<div class="card">
-        <h3>${t('Save your work', 'உங்கள் வேலையைச் சேமிக்கவும்')}</h3>
-        <p class="muted">${t('Create a free account to save presentations and documents, and see your conversion history on any device.',
-          'விளக்கக்காட்சிகள் மற்றும் ஆவணங்களைச் சேமிக்க இலவசக் கணக்கை உருவாக்கவும்.')}</p>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="#/register">${t('Create account', 'கணக்கை உருவாக்கு')}</a>
-          <a class="btn" href="#/login">${t('Log in', 'உள்நுழை')}</a>
-        </div></div>`;
+      box.innerHTML = `<div class="account-panel">
+        <div class="grow">
+          <h3>${t('Save your work', 'உங்கள் வேலையைச் சேமிக்கவும்')}</h3>
+          <p>${t('A free account saves presentations, documents and history. Tools work without one.',
+            'இலவசக் கணக்கு திட்டங்களையும் வரலாற்றையும் சேமிக்கும்.')}</p>
+        </div>
+        <a class="btn btn-primary" href="#/register">${t('Create account', 'கணக்கை உருவாக்கு')}</a>
+        <a class="btn" href="#/login">${t('Log in', 'உள்நுழை')}</a>
+      </div>`;
       return;
     }
     try {

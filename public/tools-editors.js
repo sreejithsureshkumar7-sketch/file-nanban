@@ -6,10 +6,14 @@ window.FNTools = window.FNTools || {};
     logHistory, saveProject, icon, toolHeader, busy } = FN;
 
   function dropzone(id, accept, multiple, labelEn, labelTa) {
+    const types = String(accept || '')
+      .split(',').map((x) => x.trim().replace(/^\./, '').replace(/^(application|image)\//, ''))
+      .filter(Boolean).join(' · ').toUpperCase();
     return `<label class="dropzone" id="${id}Zone">
-      <span class="dz-icon">${icon('upload', 40)}</span>
-      <p><strong>${t(labelEn, labelTa)}</strong></p>
-      <p class="muted small">${t('Tap to choose, or drag and drop here.', 'தேர்ந்தெடுக்கத் தட்டவும், அல்லது இங்கே இழுத்து விடவும்.')}</p>
+      <span class="dz-icon">${icon('upload', 28)}</span>
+      <p class="dz-main">${t('Drop file here or browse', 'கோப்பை இங்கே விடவும் அல்லது தேர்ந்தெடுக்கவும்')}</p>
+      <p class="dz-sub">${t(labelEn, labelTa)}</p>
+      ${types ? `<p class="dz-types">${esc(types)}</p>` : ''}
       <input type="file" id="${id}" accept="${accept}" ${multiple ? 'multiple' : ''}>
     </label>`;
   }
@@ -362,7 +366,7 @@ window.FNTools = window.FNTools || {};
         <p id="editStatus" class="muted"></p>
         <div class="btn-row">
           <button class="btn btn-small" id="prevPage">&larr; ${t('Previous page', 'முந்தைய பக்கம்')}</button>
-          <span id="pageLabel" style="align-self:center;font-weight:700"></span>
+          <span id="pageLabel" style="align-self:center;font-weight:600"></span>
           <button class="btn btn-small" id="nextPage">${t('Next page', 'அடுத்த பக்கம்')} &rarr;</button>
         </div>
         <p class="muted small">${t('Tap any text on the page to select it, or drag a box around text / empty space to replace or add text there.',
@@ -391,7 +395,7 @@ window.FNTools = window.FNTools || {};
         </div>`;
       fetch('/api/tools/pdf-text-edit/status').then((r) => r.json()).then((d) => {
         if (!d.available) {
-          $('#editStatus').innerHTML = `<span style="color:var(--danger);font-weight:700">${t(
+          $('#editStatus').innerHTML = `<span style="color:var(--danger);font-weight:600">${t(
             'Proper PDF text editing is not available on this server right now. Your file will not be changed or covered with a box. Please try later or ask the admin to enable it.',
             'இந்தச் சேவையகத்தில் இப்போது முறையான PDF உரைத் திருத்தம் இல்லை. உங்கள் கோப்பு மாற்றப்படாது. பிறகு முயலவும்.')}</span>`;
           $('#applyEdits').disabled = true;
