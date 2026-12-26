@@ -225,6 +225,43 @@ test('validation: login, project title/size, history fields', async () => {
   assert.equal(list.json.projects[0].title, '<script>alert(1)</script>');
 });
 
+
+test('privacy + delete-account + game privacy pages are public', async () => {
+  const privacy = await req('GET', '/privacy');
+  assert.equal(privacy.status, 200);
+  assert.match(privacy.text, /File Nanban — Privacy Policy/);
+  const del = await req('GET', '/delete-account');
+  assert.equal(del.status, 200);
+  assert.match(del.text, /Delete your account/);
+  assert.equal((await req('GET', '/legal.css')).status, 200);
+  assert.equal((await req('GET', '/delete-account.js')).status, 200);
+  for (const game of ['population-city', 'veeran', 'aindhu-thinai-adventure', 'zombie-city-survival']) {
+    const page = await req('GET', `/privacy/${game}`);
+    assert.equal(page.status, 200, game);
+    assert.match(page.text, /Privacy Policy/, game);
+  }
+});
+
+test('account deletion: password-confirmed, cascades, logs out', async () => {
+  const email = 'delete-me@test.example';
+  const password = randPw();
+  const reg = await req('POST', '/api/auth/register',
+    { body: { name: 'Delete Me', email, password } });
+  assert.equal(reg.status, 201);
+  const cookie = reg.cookie;
+  const proj = await req('POST', '/api/projects',
+    { cookie, body: { kind: 'note', title: 'mine', data: 'secret' } });
+  assert.equal(proj.status, 201);
+  const wrong = await req('POST', '/api/profile/delete', { cookie, body: { password: 'WrongPass9' } });
+  assert.equal(wrong.status, 401);
+  assert.equal((await req('GET', '/api/auth/me', { cookie })).json.user.email, email);
+  assert.equal((await req('POST', '/api/profile/delete', { body: { password } })).status, 401);
+  const gone = await req('POST', '/api/profile/delete', { cookie, body: { password } });
+  assert.equal(gone.status, 200);
+  assert.equal((await req('GET', '/api/auth/me', { cookie })).json.user, null);
+  assert.equal((await req('POST', '/api/auth/login', { body: { email, password } })).status, 401);
+});
+
 test('auth rate limit returns 429 after repeated tries', async () => {
   let saw429 = false;
   for (let i = 0; i < 45; i++) {

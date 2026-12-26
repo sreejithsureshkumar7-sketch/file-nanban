@@ -30,6 +30,8 @@ async function createServer(options = {}) {
   const limiters = {
     auth: createRateLimiter({ limit: 40, windowMs: 15 * 60 * 1000 }),
     pdfEdit: createRateLimiter({ limit: 30, windowMs: 15 * 60 * 1000 }),
+    // IP backstop is higher: a whole college can share one WiFi IP.
+    pdfEditIp: createRateLimiter({ limit: 150, windowMs: 15 * 60 * 1000 }),
   };
   const pdfEdit = createPdfTextEditService(config);
 

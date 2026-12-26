@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>File Nanban — Delete your account</title>
+<link rel="stylesheet" href="/legal.css">
+</head>
+<body>
+<h1>File Nanban — Delete your account</h1>
+<p class="muted">கணக்கை நீக்கவும் · Developer: CodeQor · Support email: SUPPORT_EMAIL_TO_CONFIRM</p>
+<div class="card">
+<p><strong>This deletes your account, saved projects, tool history and sessions from our server, permanently.</strong>
+This cannot be undone. Data saved only on your phone (app settings, files you
+saved to Downloads) stays on your phone — uninstall the app to remove that.</p>
+<p><strong>இது உங்கள் கணக்கு, சேமித்த திட்டங்கள், கருவி வரலாறு மற்றும் அமர்வுகள் ஆகியவற்றை எங்கள் சேவையகத்திலிருந்து நிரந்தரமாக நீக்கும்.</strong>
+இதை மீட்க முடியாது. உங்கள் தொலைபேசியில் மட்டும் உள்ள தரவு தொலைபேசியிலேயே இருக்கும் —
+அதை நீக்க செயலியை நிறுவல் நீக்கவும் (uninstall).</p>
+<p class="small muted">You can also delete your account inside the app
+(More / Profile → Delete account). / செயலிக்குள்ளும் கணக்கை நீக்கலாம்
+(More / Profile → Delete account).</p>
+<p id="loggedInAs" class="small" hidden></p>
+<form id="deleteForm">
+  <div id="emailBox">
+    <label for="email">Account email / கணக்கு மின்னஞ்சல்</label>
+    <input id="email" type="email" autocomplete="email" maxlength="160" placeholder="you@example.com">
+  </div>
+  <label for="password">Password / கடவுச்சொல்</label>
+  <input id="password" type="password" autocomplete="current-password" maxlength="128" required>
+  <label class="check"><input id="confirmCheck" type="checkbox">
+    <span>I understand this permanently deletes my account and its server data. /
+    என் கணக்கும் அதன் சேவையகத் தரவும் நிரந்தரமாக நீக்கப்படும் என்பதைப் புரிந்துகொள்கிறேன்.</span></label>
+  <button class="btn btn-danger" id="deleteBtn" type="submit">Delete my account permanently / என் கணக்கை நிரந்தரமாக நீக்கவும்</button>
+</form>
+<div id="msg" hidden></div>
+</div>
+<p class="small"><a href="/privacy">Privacy policy / தனியுரிமைக் கொள்கை</a> · <a href="/">File Nanban</a></p>
+<script src="/delete-account.js"></script>
+</body>
+</html>

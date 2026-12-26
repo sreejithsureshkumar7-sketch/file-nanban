@@ -145,6 +145,6 @@ test('no giant-icon regression: sized SVGs, critical sidebar CSS, network-first 
   assert.match(html, /\.sidebar\{display:none\}/, 'critical CSS hides desktop sidebar on mobile');
   assert.match(html, /styles\.css\?v=\d+/, 'stylesheet is versioned');
   const sw = read('sw.js');
-  assert.match(sw, /file-nanban-v5/, 'cache version bumped');
+  assert.match(sw, /file-nanban-v7/, 'cache version bumped');
   assert.match(sw, /Network first/, 'shell is network-first, never stale-mixed');
 });

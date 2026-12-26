@@ -1,0 +1,16 @@
+/* Privacy / delete-account pages — same colours as the app. */
+body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;max-width:760px;margin:0 auto;padding:24px 16px 48px;line-height:1.6;background:#FAFAF9;color:#1a1a1a}
+h1{font-size:26px;line-height:1.25}h2{font-size:19px;margin-top:28px}
+a{color:#B3261E}
+.card{background:#fff;border:1px solid #e3e0dc;border-radius:14px;padding:18px;margin:16px 0}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input[type=email],input[type=password]{width:100%;box-sizing:border-box;padding:12px;border:1px solid #c9c4bd;border-radius:10px;font-size:16px}
+.btn{display:block;width:100%;box-sizing:border-box;padding:13px;margin-top:18px;border:0;border-radius:10px;background:#B3261E;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+.btn[disabled]{opacity:.55;cursor:wait}
+.btn-danger{background:#B3261E}
+.muted{color:#5f5a54}.small{font-size:14px}
+.error{background:#FDECEA;border:1px solid #f2b8b2;color:#7a1a12;border-radius:10px;padding:12px;margin-top:14px}
+.ok{background:#E6F4EA;border:1px solid #a8dab5;color:#14532d;border-radius:10px;padding:12px;margin-top:14px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-top:16px}
+.check input{margin-top:4px;width:18px;height:18px;flex:none}
+@media (prefers-color-scheme:dark){body{background:#141210;color:#f2efe9}.card{background:#1e1b18;border-color:#38332d}.muted{color:#b8b2a8}input[type=email],input[type=password]{background:#141210;color:#f2efe9;border-color:#4a443c}}

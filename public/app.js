@@ -353,7 +353,37 @@
         <li><a class="grow" href="#/about">${t('About & honest limits', 'பற்றி & வரம்புகள்')}</a></li>
         <li><a class="grow" href="#/privacy">${t('Privacy', 'தனியுரிமை')}</a></li>
         <li><a class="grow" href="#/terms">${t('Terms', 'விதிமுறைகள்')}</a></li>
-      </ul></div>`;
+      </ul></div>
+      ${state.user ? `<div class="card">
+        <h3>${t('Delete account', 'கணக்கை நீக்கவும்')}</h3>
+        <p class="muted small">${t(
+          'Permanently deletes your account, saved projects and history from the server. This cannot be undone. Files on your phone stay on your phone.',
+          'உங்கள் கணக்கு, சேமித்த திட்டங்கள் மற்றும் வரலாறு சேவையகத்திலிருந்து நிரந்தரமாக நீக்கப்படும். இதை மீட்க முடியாது.')}</p>
+        <label class="field"><span>${t('Enter your password to confirm', 'உறுதிப்படுத்த கடவுச்சொல்லை உள்ளிடவும்')}</span>
+          <input class="input" id="deletePassword" type="password" autocomplete="current-password"></label>
+        <button class="btn btn-danger" id="deleteAccountBtn">${t('Delete my account permanently', 'என் கணக்கை நிரந்தரமாக நீக்கவும்')}</button>
+      </div>` : ''}`;
+    const deleteBtn = $('#deleteAccountBtn');
+    if (deleteBtn) deleteBtn.addEventListener('click', async () => {
+      const password = $('#deletePassword').value;
+      if (!password) {
+        toast(t('Enter your password to delete your account.',
+          'கணக்கை நீக்க கடவுச்சொல்லை உள்ளிடவும்.'));
+        return;
+      }
+      deleteBtn.disabled = true;
+      try {
+        await api('/api/profile/delete', { method: 'POST', body: { password } });
+        state.user = null;
+        applyChrome();
+        toast(t('Your account and its server data have been deleted.',
+          'உங்கள் கணக்கும் அதன் சேவையகத் தரவும் நீக்கப்பட்டுவிட்டன.'));
+        location.hash = '#/home';
+      } catch (err) {
+        toast(err.message);
+        deleteBtn.disabled = false;
+      }
+    });
     const logout = $('#logoutBtn');
     if (logout) logout.addEventListener('click', async () => {
       await api('/api/auth/logout', { method: 'POST', body: {} }).catch(() => {});

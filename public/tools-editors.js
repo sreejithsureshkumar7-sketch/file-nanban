@@ -534,6 +534,19 @@ window.FNTools = window.FNTools || {};
         return;
       }
       const done = busy(e.currentTarget, t('Removing old text properly…', 'பழைய உரையை முறையாக நீக்குகிறது…'));
+      // Clear waiting status: server wake + queue can take a while on
+      // the free server (only a few PDFs process at the same time).
+      const statusEl = $('#editStatus');
+      const setStatus = (en, ta) => { if (statusEl) statusEl.textContent = t(en, ta); };
+      setStatus('Sending PDF to server…', 'PDF சேவையகத்திற்கு அனுப்பப்படுகிறது…');
+      const waitTimers = [
+        setTimeout(() => setStatus(
+          'Server wake aagudhu / queue-la irukku — konjam wait pannunga. First time 30-60 seconds aagalam.',
+          'சேவையகம் விழித்தெழுகிறது / வரிசையில் உள்ளது — சிறிது காத்திருக்கவும். முதல் முறை 30-60 வினாடிகள் ஆகலாம்.'), 6000),
+        setTimeout(() => setStatus(
+          'Innum process aagudhu… page-a close pannadhinga. Neraya peru use panna queue konjam neram aagum.',
+          'இன்னும் செயலாக்கப்படுகிறது… பக்கத்தை மூடாதீர்கள். பலர் பயன்படுத்தினால் வரிசை சிறிது நேரம் ஆகும்.'), 30000),
+      ];
       try {
         let binary = '';
         const bytes = sources[0].bytes;
@@ -549,13 +562,27 @@ window.FNTools = window.FNTools || {};
           }),
         });
         const data = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(data.error || 'Edit failed.');
+        if (!res.ok) {
+          // Queue-full / limit: clear bilingual message, file unchanged.
+          if (res.status === 429) {
+            throw new Error(t(
+              'PDF edit queue / limit: ippo neraya peru edit pandranga, illa unga limit mudinjiduchu. 1-2 nimisham wait panni marupadiyum try pannunga. Unga file maarala.',
+              'PDF திருத்த வரிசை / வரம்பு: இப்போது பலர் திருத்துகிறார்கள், அல்லது உங்கள் வரம்பு முடிந்துவிட்டது. 1-2 நிமிடம் காத்திருந்து மீண்டும் முயலவும். உங்கள் கோப்பு மாறவில்லை.'));
+          }
+          throw new Error(data.error || 'Edit failed.');
+        }
         const out = Uint8Array.from(atob(data.pdf), (c) => c.charCodeAt(0));
         download(new Blob([out], { type: 'application/pdf' }), `${baseName(sources[0].name)}-text-edited.pdf`);
         logHistory('pdf', 'Proper text edit', `${pendingEdits.length} edits`);
         toast(t('Done. Old text removed, new text placed. PDF downloaded.',
           'முடிந்தது. பழைய உரை நீக்கப்பட்டு புதிய உரை வைக்கப்பட்டது.'));
-      } catch (err) { toast(err.message); } finally { done(); }
+      } catch (err) {
+        setStatus(err.message, err.message);
+        toast(err.message);
+      } finally {
+        waitTimers.forEach(clearTimeout);
+        done();
+      }
     }
 
     /* ----- Extract text tab ----- */

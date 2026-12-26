@@ -72,12 +72,25 @@ window.FN = (() => {
 
   /* ---------- API ---------- */
   async function api(path, options = {}) {
-    const res = await fetch(path, {
+    // Free server sleeps when idle: if a request takes long, say the
+    // server is waking up (first time can take 30-60 seconds).
+    const wakeTimers = [setTimeout(() => toast(t(
+      'Server wake aagudhu — konjam wait pannunga. First time 30-60 seconds aagalam.',
+      'சேவையகம் விழித்தெழுகிறது — சிறிது காத்திருக்கவும். முதல் முறை 30-60 வினாடிகள் ஆகலாம்.')), 4000),
+      setTimeout(() => toast(t(
+        'Innum server wake aagudhu… page-a close pannadhinga, wait pannunga.',
+        'இன்னும் சேவையகம் விழித்தெழுகிறது… பக்கத்தை மூடாதீர்கள், காத்திருக்கவும்.')), 20000)];
+    let res;
+    try {
+      res = await fetch(path, {
       headers: { 'Content-Type': 'application/json' },
       credentials: 'same-origin',
       ...options,
-      body: options.body != null ? JSON.stringify(options.body) : undefined,
-    });
+        body: options.body != null ? JSON.stringify(options.body) : undefined,
+      });
+    } finally {
+      wakeTimers.forEach(clearTimeout);
+    }
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(data.error || 'Request failed. Please try again.');
     return data;
